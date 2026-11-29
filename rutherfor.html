@@ -1,0 +1,1746 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rutherfordi (Rf - 104) | Nguyên Tố Siêu Nặng Nhóm 4 &amp; Phòng Thí Nghiệm 2D</title>
+    <!-- Tải Tailwind CSS qua CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải Google Fonts: Space Grotesk, Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Inter"', 'sans-serif'],
+                        display: ['"Space Grotesk"', '"Inter"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#070b14',
+                        abyss: '#0c1322',
+                        teal: {
+                            DEFAULT: '#14b8a6',
+                            bright: '#2dd4bf',
+                        },
+                        emerald: {
+                            DEFAULT: '#10b981',
+                            bright: '#34d399',
+                        },
+                        cyan: {
+                            DEFAULT: '#22d3ee',
+                            glow: '#67e8f9',
+                        },
+                        indigo: {
+                            DEFAULT: '#818cf8',
+                            deep: '#6366f1',
+                        },
+                        slate: {
+                            850: '#101828',
+                            900: '#0c1322',
+                            950: '#070b14',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Thẻ kính mờ đồng nhất giao diện nền tối #070b14 */
+        .glass-panel {
+            background: rgba(12, 19, 34, 0.80);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(148, 163, 184, 0.16);
+        }
+        .glass-panel-glow {
+            background: linear-gradient(155deg, rgba(20, 184, 166, 0.16), rgba(12, 19, 34, 0.93) 48%, rgba(129, 140, 248, 0.15));
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(45, 212, 191, 0.36);
+        }
+    </style>
+</head>
+<body id="top" class="bg-obsidian text-slate-200 font-sans antialiased selection:bg-teal-bright selection:text-slate-950">
+
+    <!-- 1. Thanh điều hướng dính (#top) -->
+    <header class="sticky top-0 z-50 bg-obsidian/85 backdrop-blur-md border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo 104 Rf · Rutherfordi -->
+                <a href="#top" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal/30 via-emerald/25 to-indigo/30 border border-teal-bright/60 flex flex-col items-center justify-center shadow-[0_0_18px_rgba(20,184,166,0.34)] group-hover:border-emerald-bright transition-all">
+                        <span class="text-[10px] font-mono leading-none text-teal-bright font-bold">104</span>
+                        <span class="text-base font-extrabold leading-tight text-white font-display">Rf</span>
+                    </div>
+                    <div>
+                        <span class="font-display font-bold text-sm sm:text-lg tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-teal-bright via-cyan-glow to-indigo block leading-none">
+                            104 Rf · Rutherfordi
+                        </span>
+                        <span class="text-xs text-slate-400 font-medium">Nhóm 4 · Chu kỳ 7 · Transactinide</span>
+                    </div>
+                </a>
+
+                <!-- Liên kết điều hướng Desktop (#overview, #atom, #lab, #properties, #safety) -->
+                <nav class="hidden lg:flex items-center space-x-1">
+                    <a href="#overview" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-teal-bright hover:bg-abyss/80 transition-all">Tổng quan</a>
+                    <a href="#atom" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-cyan hover:bg-abyss/80 transition-all">Mô hình Bohr 2D</a>
+                    <a href="#lab" class="px-3 py-2 rounded-lg text-sm font-medium text-teal-bright hover:text-white bg-teal/15 border border-teal-bright/35 transition-all flex items-center gap-1.5">
+                        <svg class="w-4 h-4 text-emerald-bright" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M9 3h6"></path>
+                            <path d="M10 9V3"></path>
+                            <path d="M14 9V3"></path>
+                            <path d="M6.2 18.4 10 9h4l3.8 9.4A2 2 0 0 1 15.95 21H8.05a2 2 0 0 1-1.85-2.6Z"></path>
+                        </svg>
+                        <span>Phòng thí nghiệm ảo</span>
+                    </a>
+                    <a href="#properties" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-indigo hover:bg-abyss/80 transition-all">Tính chất &amp; So sánh</a>
+                    <a href="#safety" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-emerald-bright hover:bg-abyss/80 transition-all">An toàn</a>
+                </nav>
+
+                <!-- Nút hành động chuyển tới #lab + nút Menu Mobile -->
+                <div class="flex items-center gap-2">
+                    <a href="#lab" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-teal-bright via-cyan to-indigo text-slate-950 hover:brightness-110 transition-all shadow-[0_0_16px_rgba(20,184,166,0.28)]">
+                        <span>Mở Lab 2D</span>
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </a>
+
+                    <button id="mobile-menu-btn" type="button" class="lg:hidden p-2.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800/80 focus:outline-none" aria-label="Mở menu điều hướng">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="4" x2="20" y1="6" y2="6"></line>
+                            <line x1="4" x2="20" y1="12" y2="12"></line>
+                            <line x1="4" x2="20" y1="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu di động đáp ứng -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-abyss/95 backdrop-blur border-b border-slate-800 px-4 pt-2 pb-4 space-y-1">
+            <a href="#overview" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-teal-bright">Tổng quan</a>
+            <a href="#atom" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-cyan">Mô hình Bohr 2D</a>
+            <a href="#lab" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-teal-bright hover:bg-slate-800">Phòng thí nghiệm ảo</a>
+            <a href="#properties" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-indigo">Tính chất &amp; So sánh</a>
+            <a href="#safety" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-emerald-bright">An toàn</a>
+        </div>
+    </header>
+
+    <!-- 2. Tổng quan (#overview) -->
+    <section id="overview" class="relative pt-10 pb-16 lg:pt-16 lg:pb-24 overflow-hidden">
+        <!-- Quầng sáng nền ngọc lam, lục bảo & chàm -->
+        <div class="absolute top-0 right-1/4 w-[520px] h-[520px] bg-teal/15 rounded-full blur-3xl -z-10"></div>
+        <div class="absolute bottom-0 left-10 w-[440px] h-[440px] bg-indigo/15 rounded-full blur-3xl -z-10"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+
+                <!-- Cột trái: Huy hiệu, tiêu đề, lịch sử & tranh luận đặt tên, ý nghĩa hóa-lý, 3 thẻ điểm nhấn -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-panel border-teal-bright/40 text-teal-bright text-xs font-semibold uppercase tracking-wider shadow-[0_0_20px_rgba(20,184,166,0.18)]">
+                        <span class="w-2 h-2 rounded-full bg-emerald-bright animate-pulse"></span>
+                        Nguyên tố siêu nặng · Nhóm 4 · Chu kỳ 7 · Transactinide
+                    </div>
+
+                    <div>
+                        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
+                            Rutherfordi <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-bright via-cyan-glow to-indigo">(Rutherfordium — Ký hiệu Rf)</span>
+                        </h1>
+                    </div>
+
+                    <p class="text-base sm:text-lg text-slate-300 leading-relaxed">
+                        <strong class="text-white">Rutherfordi</strong> (số hiệu nguyên tử <strong class="text-teal-bright font-mono">104</strong>, ký hiệu <strong class="text-cyan font-mono">Rf</strong>) là nguyên tố transactinide đầu tiên, mở đầu dãy nguyên tố chuyển tiếp siêu nặng sau họ actini. Lịch sử khám phá nguyên tố 104 gắn liền với hai trung tâm nghiên cứu hạt nhân lớn: năm <strong class="text-white">1964</strong> tại <strong class="text-cyan">Viện Liên kết Nghiên cứu Hạt nhân (JINR, Dubna)</strong>, nhóm của <strong class="text-white">Georgy Flyorov</strong> và cộng sự công bố tổng hợp nguyên tố 104 và đề xuất tên <em class="text-slate-200">kurchatovium</em> (<span class="font-mono text-slate-200">Ku</span>); năm <strong class="text-white">1969</strong> tại <strong class="text-teal-bright">Phòng thí nghiệm Quốc gia Lawrence Berkeley (LBNL)</strong>, nhóm của <strong class="text-white">Albert Ghiorso</strong> và cộng sự tổng hợp thành công thông qua bắn phá bia <span class="font-mono text-slate-200">²⁴⁹Cf</span> bằng chùm ion <span class="font-mono text-slate-200">¹²C / ¹³C</span> và đề xuất tên <em class="text-teal-bright">rutherfordium</em> (<span class="font-mono text-teal-bright">Rf</span>) vinh danh nhà vật lý hạt nhân <strong class="text-white">Ernest Rutherford</strong>. Sau nhiều năm tranh luận về quyền phát hiện và danh pháp, năm <strong class="text-emerald-bright">1997</strong>, <strong class="text-white">IUPAC</strong> chính thức công nhận tên gọi quốc tế <strong class="text-teal-bright">rutherfordium (Rf)</strong>.
+                    </p>
+
+                    <p class="text-sm sm:text-base text-slate-400 leading-relaxed">
+                        Về mặt hóa học – vật lý, <strong class="text-white">Rutherfordi</strong> là nguyên tố chuyển tiếp <strong class="text-teal-bright font-mono">6d</strong> đầu tiên ở <strong class="text-white">Nhóm 4, Chu kỳ 7</strong> sau khi lớp vỏ <span class="font-mono text-emerald-bright">5f¹⁴</span> đã lấp đầy. Với cấu hình hóa trị <strong class="text-cyan font-mono">[Rn] 5f¹⁴ 6d² 7s²</strong> và trạng thái oxi hóa đặc trưng <strong class="text-teal-bright font-mono">+4</strong>, <span class="font-mono text-white">Rf</span> thể hiện tính chất hóa học tương tự <span class="font-mono text-emerald-bright">Zr</span> và <span class="font-mono text-indigo">Hf</span>, đồng thời chịu tác động rõ rệt của <strong class="text-white">hiệu ứng tương đối tính</strong> làm co rút quỹ đạo <span class="font-mono text-cyan">7s</span> và làm biến đổi năng lượng các quỹ đạo <span class="font-mono text-teal-bright">7p</span> và <span class="font-mono text-emerald-bright">6d</span>.
+                    </p>
+
+                    <!-- 3 thẻ điểm nhấn ngắn gọn -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                        <div class="glass-panel rounded-2xl p-3.5 border-teal-bright/30">
+                            <div class="font-mono text-xs font-bold text-teal-bright">Transactinide đầu tiên</div>
+                            <div class="text-xs text-slate-400 mt-1">Mở đầu dãy 6d tại Nhóm 4, Chu kỳ 7 sau họ actini</div>
+                        </div>
+                        <div class="glass-panel rounded-2xl p-3.5 border-emerald-bright/30">
+                            <div class="font-mono text-xs font-bold text-emerald-bright">Hóa tính Nhóm 4 (+4)</div>
+                            <div class="text-xs text-slate-400 mt-1">Tương đồng Zr và Hf qua phức RfCl₆²⁻, RfF₆²⁻, RfCl₄</div>
+                        </div>
+                        <div class="glass-panel rounded-2xl p-3.5 border-indigo/30">
+                            <div class="font-mono text-xs font-bold text-indigo">Hiệu ứng tương đối tính</div>
+                            <div class="text-xs text-slate-400 mt-1">Ảnh hưởng mạnh lên quỹ đạo 7s, 7p và 6d ở Z = 104</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cột phải: Ô nguyên tố lớn Z = 104 / Rf + 8 thẻ thông số lý – hóa -->
+                <div class="lg:col-span-5">
+                    <div class="glass-panel-glow rounded-3xl p-6 sm:p-7 shadow-[0_0_45px_rgba(20,184,166,0.20)] relative overflow-hidden space-y-5">
+                        <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-teal-bright via-cyan-glow to-indigo"></div>
+
+                        <!-- Ô nguyên tố lớn Z = 104 / Rf -->
+                        <div class="flex items-center justify-between bg-obsidian/90 border border-teal-bright/40 rounded-2xl p-5 relative overflow-hidden">
+                            <div class="absolute -right-8 -bottom-8 w-36 h-36 bg-gradient-to-tl from-teal/25 via-emerald/20 to-indigo/28 rounded-full blur-2xl"></div>
+                            <div class="relative z-10">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="text-sm font-mono font-bold text-teal-bright">Z = 104</span>
+                                    <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-teal/15 text-teal-bright border border-teal-bright/35">Nhóm 4 · Chu kỳ 7</span>
+                                </div>
+                                <span class="font-display text-6xl font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-br from-white via-teal-bright to-indigo block my-1 drop-shadow-[0_0_16px_rgba(20,184,166,0.45)]">Rf</span>
+                                <span class="text-base font-bold text-white block font-display">Rutherfordi</span>
+                                <span class="text-xs font-mono text-slate-400">Nguyên tử khối chuẩn ~267 · [Rn] 5f¹⁴ 6d² 7s²</span>
+                            </div>
+                            <div class="text-right space-y-0.5 font-mono text-xs sm:text-sm text-slate-400 relative z-10">
+                                <div class="text-lg sm:text-xl font-bold text-white mb-1">[267]</div>
+                                <div>2</div>
+                                <div>8</div>
+                                <div>18</div>
+                                <div>32</div>
+                                <div>32</div>
+                                <div class="text-emerald-bright font-bold">10</div>
+                                <div class="text-teal-bright font-bold">2</div>
+                            </div>
+                        </div>
+
+                        <!-- 8 thẻ thông số lý – hóa -->
+                        <div>
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-teal-bright mb-2.5 flex items-center gap-2">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M9 11l3 3L22 4"></path>
+                                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                                </svg>
+                                8 Thông số lý – hóa tiêu biểu
+                            </h3>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                                <div class="bg-obsidian/85 border border-slate-800/90 rounded-xl p-3">
+                                    <div class="text-slate-400">Số nguyên tử</div>
+                                    <div class="font-mono font-bold text-teal-bright text-sm mt-0.5">104</div>
+                                </div>
+                                <div class="bg-obsidian/85 border border-slate-800/90 rounded-xl p-3">
+                                    <div class="text-slate-400">Nguyên tử khối chuẩn</div>
+                                    <div class="font-mono font-bold text-white text-sm mt-0.5">~267 (²⁶⁷Rf · T₁/₂ ≈ 1,3 giờ)</div>
+                                </div>
+                                <div class="bg-obsidian/85 border border-slate-800/90 rounded-xl p-3 sm:col-span-2">
+                                    <div class="text-slate-400">Cấu hình electron</div>
+                                    <div class="font-mono font-semibold text-cyan mt-0.5">[Rn] 5f¹⁴ 6d² 7s²</div>
+                                </div>
+                                <div class="bg-obsidian/85 border border-slate-800/90 rounded-xl p-3">
+                                    <div class="text-slate-400">Nhóm &amp; Chu kỳ</div>
+                                    <div class="font-mono font-semibold text-emerald-bright mt-0.5">Nhóm 4 · Chu kỳ 7</div>
+                                </div>
+                                <div class="bg-obsidian/85 border border-slate-800/90 rounded-xl p-3">
+                                    <div class="text-slate-400">Trạng thái oxi hóa</div>
+                                    <div class="font-mono font-semibold text-teal-bright mt-0.5">+4 (chủ đạo)</div>
+                                </div>
+                                <div class="bg-obsidian/85 border border-slate-800/90 rounded-xl p-3">
+                                    <div class="text-slate-400">Bán kính / Đặc tính</div>
+                                    <div class="font-semibold text-white mt-0.5">Kim loại chuyển tiếp 6d (ước tính)</div>
+                                </div>
+                                <div class="bg-obsidian/85 border border-slate-800/90 rounded-xl p-3">
+                                    <div class="text-slate-400">Đồng vị tiêu biểu</div>
+                                    <div class="font-mono font-semibold text-cyan mt-0.5">²⁶⁷Rf, ²⁶⁵Rf, ²⁶¹Rf</div>
+                                </div>
+                                <div class="bg-obsidian/85 border border-slate-800/90 rounded-xl p-3 sm:col-span-2">
+                                    <div class="text-slate-400">Điều kiện chuẩn</div>
+                                    <div class="font-semibold text-slate-200 mt-0.5">Chất rắn phóng xạ tổng hợp (ước tính)</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Mô hình nguyên tử Bohr 2D tương tác (#atom) -->
+    <section id="atom" class="py-16 bg-abyss/55 border-y border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-10">
+                <span class="text-teal-bright font-mono text-xs font-bold uppercase tracking-widest">Mô hình nguyên tử Bohr 2D tương tác</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">Mô Hình Bohr 2D Đồng Vị <sup>267</sup>Rf</h2>
+                <p class="text-slate-400 mt-3 text-sm sm:text-base">
+                    Mô phỏng 2D đồng vị <strong class="text-teal-bright font-mono">²⁶⁷Rf</strong> với <strong class="text-rose-400">104 proton (p⁺)</strong>, <strong class="text-slate-300">163 neutron (n⁰)</strong> và <strong class="text-cyan">104 electron</strong> trên 7 lớp <span class="font-mono text-white">[2, 8, 18, 32, 32, 10, 2]</span>. Nhấp trực tiếp lên các quỹ đạo 2D trên canvas hoặc chọn lớp vỏ bên cạnh.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <!-- Khung 2D Canvas mô phỏng nguyên tử Bohr -->
+                <div class="lg:col-span-7 glass-panel rounded-3xl p-4 sm:p-6 shadow-xl relative">
+                    <div id="rf-atom-canvas-box" class="w-full aspect-square max-h-[520px] mx-auto relative">
+                        <canvas id="rfAtomCanvas" class="w-full h-full block rounded-2xl cursor-pointer"></canvas>
+
+                        <!-- Nhãn trạng thái trên góc Canvas -->
+                        <div class="absolute top-3 left-3 right-3 sm:right-auto bg-obsidian/90 backdrop-blur border border-teal-bright/35 rounded-xl px-3.5 py-2 text-xs pointer-events-none">
+                            <div class="font-bold text-teal-bright font-mono" id="rf-atom-title">²⁶⁷Rf · 104 p⁺ · 163 n⁰ · 104 e⁻</div>
+                            <div class="text-slate-300 mt-0.5 font-mono" id="rf-atom-sub">7 lớp: [2, 8, 18, 32, 32, 10, 2]</div>
+                        </div>
+                    </div>
+
+                    <!-- Điều khiển tốc độ quỹ đạo (0.2x - 2.5x) & nút Tạm dừng / Tiếp tục -->
+                    <div class="mt-4 pt-4 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-3">
+                        <button id="rfToggleOrbitBtn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium text-xs sm:text-sm flex items-center gap-1.5 transition-colors">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="6" y="4" width="4" height="16"></rect>
+                                <rect x="14" y="4" width="4" height="16"></rect>
+                            </svg>
+                            <span id="rf-play-label">Tạm dừng</span>
+                        </button>
+
+                        <div class="flex items-center gap-2 text-xs text-slate-400">
+                            <label for="rfSpeedSlider" class="font-medium">Tốc độ quỹ đạo:</label>
+                            <input id="rfSpeedSlider" type="range" min="0.2" max="2.5" step="0.1" value="1" class="w-24 sm:w-28 accent-teal-bright cursor-pointer">
+                            <span id="rfSpeedReadout" class="font-mono text-teal-bright w-9">1.0x</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cột phải: Thông số hạt nhân, chọn lớp vỏ K..Q & 3 chế độ mô phỏng -->
+                <div class="lg:col-span-5 space-y-5">
+                    <!-- Thẻ Hạt nhân -->
+                    <div class="glass-panel rounded-2xl p-5">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-base font-bold text-white flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-gradient-to-r from-teal-bright to-indigo"></span>
+                                <span id="rf-nuc-heading">Hạt nhân ²⁶⁷Rf</span>
+                            </h3>
+                            <span id="rf-nuc-badge" class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-teal/15 text-teal-bright border border-teal-bright/35">Z = 104 · N = 163 · A = 267</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="bg-obsidian/90 rounded-xl p-3 border border-rose-500/20">
+                                <div class="text-xs text-slate-400">Proton (p⁺)</div>
+                                <div id="rf-proton-val" class="text-2xl font-mono font-bold text-rose-400 mt-0.5">104</div>
+                                <div id="rf-proton-sub" class="text-[11px] text-slate-500">Điện tích hạt nhân +104</div>
+                            </div>
+                            <div class="bg-obsidian/90 rounded-xl p-3 border border-slate-700/60">
+                                <div class="text-xs text-slate-400">Neutron (n⁰)</div>
+                                <div id="rf-neutron-val" class="text-2xl font-mono font-bold text-slate-200 mt-0.5">163</div>
+                                <div id="rf-neutron-sub" class="text-[11px] text-slate-500">Số khối A = 267</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Nút chọn lớp vỏ: Tất cả 7 lớp, K (n=1) đến Q (n=7) -->
+                    <div class="glass-panel rounded-2xl p-5">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-base font-bold text-white">Lớp Electron [2, 8, 18, 32, 32, 10, 2]</h3>
+                            <span class="font-mono text-xs text-slate-400">104 e⁻</span>
+                        </div>
+                        <div id="rf-shell-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                            <!-- Render tự động bằng JS -->
+                        </div>
+
+                        <!-- Bảng chi tiết số electron từng lớp -->
+                        <div id="rf-shell-info" class="mt-4 p-3.5 rounded-xl bg-obsidian/90 border border-teal-bright/30 text-xs text-slate-300 space-y-1.5 leading-relaxed">
+                            <!-- Render tự động bằng JS -->
+                        </div>
+                    </div>
+
+                    <!-- 3 chế độ mô phỏng trên mô hình 2D -->
+                    <div class="glass-panel rounded-2xl p-4 space-y-2.5">
+                        <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Chế độ mô phỏng hạt nhân 2D</div>
+                        <div class="grid grid-cols-1 gap-2">
+                            <button id="rfModeGroundBtn" type="button" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-teal-bright/50 text-teal-bright font-bold text-xs text-left transition-all">
+                                Trạng thái cơ bản ²⁶⁷Rf
+                            </button>
+                            <button id="rfModeAlphaBtn" type="button" class="px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-teal/20 to-cyan/20 hover:from-teal/30 hover:to-cyan/30 border border-cyan/60 text-cyan font-bold text-xs text-left transition-all">
+                                Phân rã alpha (²⁶⁷Rf → ²⁶³No + α)
+                            </button>
+                            <button id="rfModeSfBtn" type="button" class="px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-emerald/20 to-indigo/25 hover:from-emerald/30 hover:to-indigo/35 border border-indigo/60 text-indigo font-bold text-xs text-left transition-all">
+                                Phân hạch tự phát SF (²⁶⁷Rf → mảnh nhẹ + mảnh nặng + n)
+                            </button>
+                        </div>
+
+                        <!-- Bảng thông tin trạng thái đồng bộ -->
+                        <div id="rf-status-box" class="pt-2 border-t border-slate-800/80 text-xs text-slate-300 leading-relaxed">
+                            Đang hiển thị trạng thái cơ bản <span class="font-mono text-teal-bright">²⁶⁷Rf</span> (104 p⁺, 163 n⁰, 104 e⁻). Chọn <em>Phân rã alpha</em> hoặc <em>Phân hạch tự phát SF</em> để quan sát quá trình hạt nhân.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Phòng thí nghiệm ảo 2D hai chế độ (#lab) -->
+    <section id="lab" class="py-16 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-teal/14 via-obsidian to-obsidian -z-10"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-8 gap-4">
+                <div class="max-w-2xl">
+                    <span class="text-teal-bright font-mono text-xs font-bold uppercase tracking-widest">Phòng thí nghiệm ảo 2D hai chế độ</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">Phòng Thí Nghiệm Ảo Rutherfordi (Z = 104)</h2>
+                    <p class="text-slate-400 mt-2 text-sm sm:text-base">
+                        Khảo sát động học phân rã phóng xạ của <strong class="text-white">²⁶⁷Rf &amp; ²⁶¹Rf</strong> và mô phỏng hóa học nguyên tử-từng-nguyên-tử của <strong class="text-white">Rf⁴⁺</strong> trên sắc ký khí <span class="font-mono text-teal-bright">RfCl₄</span> và trao đổi ion.
+                    </p>
+                </div>
+
+                <!-- Chuyển đổi 2 chế độ phòng thí nghiệm -->
+                <div class="inline-flex flex-wrap p-1.5 rounded-2xl glass-panel self-start lg:self-auto gap-1">
+                    <button id="rfLabTabDecayBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-teal-bright to-cyan text-slate-950 shadow-md transition-all flex items-center gap-2">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                        <span>Chế độ 1: Phân rã ²⁶⁷Rf &amp; ²⁶¹Rf</span>
+                    </button>
+                    <button id="rfLabTabChemBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition-all flex items-center gap-2">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                        </svg>
+                        <span>Chế độ 2: Hóa học Rf⁴⁺ &amp; Sắc ký</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- CHẾ ĐỘ 1: PHÂN RÃ PHÓNG XẠ 267Rf & 261Rf -->
+            <div id="rf-lab-panel-decay" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Khung 2D Canvas: Đồ thị N(t) = N0 * (1/2)^(t/T1/2) & buồng bức xạ 2D -->
+                <div class="lg:col-span-7 glass-panel rounded-3xl p-4 sm:p-6 shadow-2xl flex flex-col justify-between">
+                    <div id="rf-decay-canvas-box" class="w-full aspect-[4/3] max-h-[450px] mx-auto relative">
+                        <canvas id="rfDecayCanvas" class="w-full h-full block rounded-2xl"></canvas>
+
+                        <div class="absolute top-3 left-3 bg-obsidian/90 backdrop-blur border border-slate-700/80 rounded-xl px-3.5 py-2 text-xs flex flex-wrap items-center gap-3 pointer-events-none">
+                            <span class="inline-flex items-center gap-1.5 text-teal-bright font-semibold">
+                                <span class="w-2.5 h-2.5 rounded-full bg-teal-bright"></span>
+                                <span>N(t) = N₀·(1/2)^(t/T₁/₂)</span>
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 text-cyan font-semibold">
+                                <span class="w-2.5 h-2.5 rounded-full bg-cyan"></span>
+                                <span>Phân rã α</span>
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 text-indigo font-semibold">
+                                <span class="w-2.5 h-2.5 rounded-full bg-indigo"></span>
+                                <span>Phân hạch SF / EC</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Điều khiển đồng vị (267Rf / 261Rf), N0 (10^4 - 10^8), thời gian t, nút Chạy / Tạm dừng / Đặt lại -->
+                    <div class="mt-4 pt-4 border-t border-slate-800/80 space-y-3.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="inline-flex p-1 rounded-xl bg-obsidian/90 border border-slate-800 gap-1">
+                                <button id="iso267RfBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-mono font-bold bg-teal/20 text-teal-bright border border-teal-bright/50 transition-all">
+                                    ²⁶⁷Rf (T₁/₂ ≈ 1,30 giờ)
+                                </button>
+                                <button id="iso261RfBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-mono font-semibold text-slate-400 hover:text-white border border-transparent transition-all">
+                                    ²⁶¹Rf (T₁/₂ ≈ 65,0 giây)
+                                </button>
+                            </div>
+
+                            <div class="flex items-center gap-2">
+                                <button id="rfDecayRunBtn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs transition-colors">
+                                    Chạy
+                                </button>
+                                <button id="rfDecayResetBtn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 font-semibold text-xs transition-colors">
+                                    Đặt lại
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Thanh trượt số hạt nhân ban đầu N0 (10^4 đến 10^8) -->
+                        <div class="space-y-1">
+                            <div class="flex items-center justify-between text-xs">
+                                <label for="rfN0Slider" class="font-semibold text-slate-300">Số hạt nhân ban đầu N₀ (10⁴ – 10⁸):</label>
+                                <span id="rfN0Readout" class="font-mono font-bold text-teal-bright">1,00 × 10⁶ hạt</span>
+                            </div>
+                            <input id="rfN0Slider" type="range" min="4" max="8" step="0.1" value="6" class="w-full accent-indigo cursor-pointer h-2 bg-slate-800 rounded-lg">
+                        </div>
+
+                        <!-- Thanh trượt thời gian t -->
+                        <div class="space-y-1">
+                            <div class="flex items-center justify-between text-xs sm:text-sm">
+                                <label id="rfTimeLabel" for="rfTimeSlider" class="font-semibold text-slate-200">Thời gian t (0 – 5,20 giờ):</label>
+                                <span id="rfTimeReadout" class="font-mono font-bold text-teal-bright">1,30 giờ (1,00 T₁/₂)</span>
+                            </div>
+                            <input id="rfTimeSlider" type="range" min="0" max="5.2" step="0.02" value="1.3" class="w-full accent-teal-bright cursor-pointer h-2 bg-slate-800 rounded-lg">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cột phải: Thông số hạt nhân còn lại, đã phân rã & hoạt độ ước tính -->
+                <div class="lg:col-span-5 glass-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-5">
+                    <div class="space-y-4">
+                        <div id="rf-decay-badge" class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-teal/15 border border-teal-bright/35 text-teal-bright text-xs font-mono font-bold">
+                            ²⁶⁷Rf · T₁/₂ ≈ 1,30 GIỜ
+                        </div>
+
+                        <h3 class="font-display text-xl font-bold text-white">Kết Quả Phân Rã &amp; Hoạt Độ</h3>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div class="bg-obsidian/90 border border-teal-bright/30 rounded-2xl p-4">
+                                <div class="text-xs text-slate-400">Hạt nhân còn lại N(t)</div>
+                                <div id="rf-rem-val" class="text-lg sm:text-xl font-mono font-bold text-teal-bright mt-1">5,00 × 10⁵</div>
+                                <div id="rf-rem-pct" class="text-[11px] text-slate-500 mt-0.5">50,0% ban đầu</div>
+                            </div>
+                            <div class="bg-obsidian/90 border border-indigo/30 rounded-2xl p-4">
+                                <div class="text-xs text-slate-400">Hạt nhân đã phân rã ΔN(t)</div>
+                                <div id="rf-dec-val" class="text-lg sm:text-xl font-mono font-bold text-indigo mt-1">5,00 × 10⁵</div>
+                                <div id="rf-dec-pct" class="text-[11px] text-slate-500 mt-0.5">50,0% đã phân rã</div>
+                            </div>
+                        </div>
+
+                        <div class="bg-obsidian/90 border border-emerald-bright/30 rounded-2xl p-4">
+                            <div class="text-xs text-slate-400">Hoạt độ ước tính A(t) = λ·N(t)</div>
+                            <div id="rf-act-val" class="text-lg sm:text-xl font-mono font-bold text-emerald-bright mt-1">7,41 × 10¹ Bq</div>
+                            <div id="rf-lambda-sub" class="text-[11px] text-slate-500 mt-0.5 font-mono">λ = ln(2) / T₁/₂</div>
+                        </div>
+
+                        <p id="rf-decay-note" class="text-xs text-slate-400 pt-2 border-t border-slate-800/80 leading-relaxed">
+                            Đồng vị <span class="font-mono text-teal-bright">²⁶⁷Rf</span> (<span class="font-mono text-white">T₁/₂ ≈ 1,30 giờ</span>) có chu kỳ bán rã dài trong dãy đồng vị Rutherfordi và phân rã chủ yếu qua phân hạch tự phát (SF) cùng một phần nhỏ nhánh α. Trong khi đó <span class="font-mono text-cyan">²⁶¹Rf</span> (<span class="font-mono text-white">T₁/₂ ≈ 65,0 giây</span>) phân rã chủ yếu theo nhánh α sang <span class="font-mono text-slate-200">²⁵⁷No</span>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CHẾ ĐỘ 2: HÓA HỌC NHÓM 4 (Rf4+) & SẮC KÝ PHA KHÍ / LỎNG -->
+            <div id="rf-lab-panel-chem" class="hidden grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Khung 2D Canvas sơ đồ trực quan -->
+                <div class="lg:col-span-7 glass-panel rounded-3xl p-4 sm:p-6 shadow-2xl flex flex-col justify-between">
+                    <div id="rf-chem-canvas-box" class="w-full aspect-[4/3] max-h-[450px] mx-auto relative">
+                        <canvas id="rfChemCanvas" class="w-full h-full block rounded-2xl"></canvas>
+
+                        <div class="absolute top-3 left-3 bg-obsidian/90 backdrop-blur border border-slate-700/80 rounded-xl px-3.5 py-2 text-xs pointer-events-none">
+                            <div class="text-slate-400">Kịch bản: <strong id="rf-chem-canvas-tag" class="text-teal-bright">Sắc ký khí RfCl₄</strong></div>
+                        </div>
+                    </div>
+
+                    <!-- 3 nút chuyển đổi kịch bản thí nghiệm -->
+                    <div class="mt-4 pt-4 border-t border-slate-800/80 space-y-2.5">
+                        <div class="text-xs font-semibold text-slate-300">Chọn kịch bản hóa học nguyên tử-từng-nguyên-tử:</div>
+                        <div class="flex flex-wrap gap-2">
+                            <button id="chemScenGasBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-mono font-bold bg-teal/20 text-teal-bright border border-teal-bright/50 transition-all">
+                                Sắc ký khí RfCl₄
+                            </button>
+                            <button id="chemScenIonBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-mono font-semibold text-slate-400 hover:text-white bg-obsidian/90 border border-slate-800 transition-all">
+                                Trao đổi ion Rf⁴⁺ / Zr⁴⁺ / Hf⁴⁺
+                            </button>
+                            <button id="chemScenActBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-mono font-semibold text-slate-400 hover:text-white bg-obsidian/90 border border-slate-800 transition-all">
+                                So sánh actini 3⁺ vs Nhóm 4 4⁺
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cột phải: Bảng phân tích kết quả -->
+                <div class="lg:col-span-5 glass-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-5">
+                    <div class="space-y-4">
+                        <div id="rf-chem-badge" class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-teal/15 border border-teal-bright/35 text-teal-bright text-xs font-mono font-bold">
+                            HÓA HỌC NGUYÊN TỬ-TỪNG-NGUYÊN-TỬ · Rf⁴⁺ (NHÓM 4)
+                        </div>
+
+                        <h3 id="rf-chem-title" class="font-display text-xl font-bold text-white">Sắc Ký Khí Nhiệt Độ Cao Của Tetraclorua Dễ Bay Hơi RfCl₄</h3>
+
+                        <p id="rf-chem-desc" class="text-sm text-slate-300 leading-relaxed">
+                            Trong pha khí ở nhiệt độ cao với dòng khí mang chứa tác nhân clo hóa, Rutherfordi tạo hợp chất tetraclorua dễ bay hơi <strong class="text-teal-bright font-mono">RfCl₄</strong>, tương tự <strong class="text-emerald-bright font-mono">ZrCl₄</strong> và <strong class="text-indigo font-mono">HfCl₄</strong> của Nhóm 4. Nhiệt độ hấp phụ trên bề mặt thạch anh/dải phát hiện giúp đối chiếu độ bay hơi của <span class="font-mono text-white">RfCl₄</span> so với <span class="font-mono text-emerald-bright">ZrCl₄</span> và <span class="font-mono text-indigo">HfCl₄</span>.
+                        </p>
+
+                        <div id="rf-chem-detail" class="bg-abyss/90 border border-indigo/30 rounded-2xl p-4 text-xs text-slate-300 leading-relaxed">
+                            <strong class="text-indigo block mb-1">Phân tích kết quả thí nghiệm:</strong>
+                            Sự tạo thành <span class="font-mono text-teal-bright font-bold">RfCl₄</span> xác nhận trực tiếp trạng thái oxi hóa <span class="font-mono text-white">+4</span> và bản chất Nhóm 4 của nguyên tố 104, đồng thời cho thấy vai trò của hiệu ứng tương đối tính lên cực hóa và nhiệt độ bay hơi so với <span class="font-mono text-emerald-bright">ZrCl₄</span> và <span class="font-mono text-indigo">HfCl₄</span>.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Tính chất chuyên sâu, Bảng so sánh & An toàn (#properties & #safety) -->
+    <section id="properties" class="py-16 bg-abyss/55 border-y border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+
+            <div class="text-center max-w-3xl mx-auto">
+                <span class="text-teal-bright font-mono text-xs font-bold uppercase tracking-widest">Phân tích chuyên sâu &amp; đối chiếu hóa tính</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">Tính Chất, Hiệu Ứng Tương Đối Tính &amp; So Sánh Nhóm 4</h2>
+                <p class="text-slate-400 mt-3 text-sm sm:text-base">
+                    Bốn thẻ phân tích chuyên sâu về Rutherfordi cùng bảng đối chiếu trực quan với Zirconi (40 Zr) và Hafni (72 Hf).
+                </p>
+            </div>
+
+            <!-- 4 thẻ phân tích chuyên sâu -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Thẻ 1 -->
+                <div class="glass-panel rounded-3xl p-6 sm:p-7 hover:border-teal-bright/45 transition-all">
+                    <div class="w-11 h-11 rounded-2xl bg-teal/15 border border-teal-bright/35 flex items-center justify-center text-teal-bright mb-4">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="2"></circle>
+                            <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(35 12 12)"></ellipse>
+                            <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-35 12 12)"></ellipse>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-white mb-2">1. Vị Trí Transactinide Đầu Tiên &amp; Cấu Hình 6d² 7s²</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Sau khi dãy actini kết thúc với phân lớp <span class="font-mono text-emerald-bright">5f¹⁴</span> bão hòa, <strong class="text-teal-bright font-mono">104 Rf</strong> mở đầu dãy nguyên tố transactinide (các nguyên tố nặng hơn actini) tại <strong class="text-white">Nhóm 4, Chu kỳ 7</strong>. Cấu hình hóa trị <strong class="text-cyan font-mono">[Rn] 5f¹⁴ 6d² 7s²</strong> giúp <span class="font-mono text-white">Rf</span> mang tính chất kim loại chuyển tiếp điển hình của Nhóm 4 thay vì hóa học actini.
+                    </p>
+                </div>
+
+                <!-- Thẻ 2 -->
+                <div class="glass-panel rounded-3xl p-6 sm:p-7 hover:border-cyan/45 transition-all">
+                    <div class="w-11 h-11 rounded-2xl bg-cyan/15 border border-cyan/35 flex items-center justify-center text-cyan mb-4">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-white mb-2">2. Hiệu Ứng Tương Đối Tính &amp; Co / Giãn Quỹ Đạo</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Với điện tích hạt nhân lớn <span class="font-mono text-teal-bright font-bold">Z = 104</span>, vận tốc electron lớp trong tăng cao làm phát sinh <strong class="text-white">hiệu ứng tương đối tính</strong> mạnh: quỹ đạo <span class="font-mono text-cyan">7s</span> bị co rút và ổn định hóa, trong khi quỹ đạo <span class="font-mono text-emerald-bright">6d</span> giãn ra và ít chắn hạt nhân hơn. Điều này tạo ra những khác biệt tinh tế về năng lượng liên kết và tạo phức so với <span class="font-mono text-slate-200">Zr</span> và <span class="font-mono text-slate-200">Hf</span>.
+                    </p>
+                </div>
+
+                <!-- Thẻ 3 -->
+                <div class="glass-panel rounded-3xl p-6 sm:p-7 hover:border-emerald-bright/45 transition-all">
+                    <div class="w-11 h-11 rounded-2xl bg-emerald/15 border border-emerald-bright/35 flex items-center justify-center text-emerald-bright mb-4">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-white mb-2">3. Hóa Học Phức Chất Rf⁴⁺ Và RfCl₄</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Trong môi trường dung dịch và pha khí, <strong class="text-white">Rutherfordi</strong> thể hiện trạng thái oxi hóa chủ đạo <strong class="text-teal-bright font-mono">+4</strong>, tạo các phức anion như <span class="font-mono text-cyan">RfCl₆²⁻</span>, <span class="font-mono text-emerald-bright">RfF₆²⁻</span> trong trao đổi ion/chiết dung môi và tạo hợp chất dễ bay hơi <span class="font-mono text-indigo font-bold">RfCl₄</span> trong sắc ký khí nhiệt độ cao.
+                    </p>
+                </div>
+
+                <!-- Thẻ 4 -->
+                <div class="glass-panel rounded-3xl p-6 sm:p-7 hover:border-indigo/45 transition-all">
+                    <div class="w-11 h-11 rounded-2xl bg-indigo/15 border border-indigo/35 flex items-center justify-center text-indigo mb-4">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-white mb-2">4. Thách Thức Tổng Hợp Máy Gia Tốc &amp; Nhận Dạng Bằng Chuỗi Phân Rã</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Tiết diện phản ứng tổng hợp hạt nhân siêu nặng rất nhỏ và các đồng vị thường có chu kỳ bán rã ngắn, nên thí nghiệm chỉ thu được từng nguyên tử một. Các nhà khoa học nhận dạng chính xác <span class="font-mono text-teal-bright">Rf</span> bằng bộ tách/tách khối, đầu dò bức xạ và phân tích <strong class="text-white">chuỗi phân rã α / phân hạch tự phát (SF)</strong> liên kết với hạt nhân mẹ và hạt nhân con.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Bảng so sánh trực quan: 104 Rf (Rutherfordi), 40 Zr (Zirconi) và 72 Hf (Hafni) -->
+            <div>
+                <div class="max-w-3xl mb-6">
+                    <span class="text-teal-bright font-mono text-xs font-bold uppercase tracking-widest">Bảng so sánh cùng Nhóm 4</span>
+                    <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">So Sánh Rutherfordi (104 Rf), Zirconi (40 Zr) &amp; Hafni (72 Hf)</h3>
+                </div>
+
+                <div class="overflow-x-auto glass-panel rounded-3xl shadow-xl">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-slate-800 bg-obsidian/85 text-xs sm:text-sm uppercase tracking-wider">
+                                <th class="py-4 px-5 text-slate-400 font-semibold">Tiêu chí</th>
+                                <th class="py-4 px-5 text-teal-bright font-bold bg-teal/5">
+                                    <span class="inline-flex items-center gap-2">
+                                        <span class="px-2 py-0.5 rounded bg-teal/20 border border-teal-bright/40 font-mono">104 Rf</span>
+                                        Rutherfordi
+                                    </span>
+                                </th>
+                                <th class="py-4 px-5 text-emerald-bright font-bold">
+                                    <span class="inline-flex items-center gap-2">
+                                        <span class="px-2 py-0.5 rounded bg-emerald/20 border border-emerald-bright/40 font-mono">40 Zr</span>
+                                        Zirconi
+                                    </span>
+                                </th>
+                                <th class="py-4 px-5 text-indigo font-bold">
+                                    <span class="inline-flex items-center gap-2">
+                                        <span class="px-2 py-0.5 rounded bg-indigo/20 border border-indigo/40 font-mono">72 Hf</span>
+                                        Hafni
+                                    </span>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-800/80 text-sm">
+                            <tr class="hover:bg-slate-900/60 transition-colors">
+                                <td class="py-3.5 px-5 font-medium text-slate-300">Số nguyên tử</td>
+                                <td class="py-3.5 px-5 font-mono text-teal-bright font-bold bg-teal/5">Z = 104</td>
+                                <td class="py-3.5 px-5 font-mono text-slate-300">Z = 40</td>
+                                <td class="py-3.5 px-5 font-mono text-slate-300">Z = 72</td>
+                            </tr>
+                            <tr class="hover:bg-slate-900/60 transition-colors">
+                                <td class="py-3.5 px-5 font-medium text-slate-300">Cấu hình electron hóa trị</td>
+                                <td class="py-3.5 px-5 font-mono text-teal-bright font-bold bg-teal/5">[Rn] 5f¹⁴ 6d² 7s²</td>
+                                <td class="py-3.5 px-5 font-mono text-slate-300">[Kr] 4d² 5s²</td>
+                                <td class="py-3.5 px-5 font-mono text-slate-300">[Xe] 4f¹⁴ 5d² 6s²</td>
+                            </tr>
+                            <tr class="hover:bg-slate-900/60 transition-colors">
+                                <td class="py-3.5 px-5 font-medium text-slate-300">Trạng thái oxi hóa phổ biến</td>
+                                <td class="py-3.5 px-5 text-white font-semibold bg-teal/5"><span class="font-mono text-teal-bright">+4</span> (chủ đạo trong hóa học dung dịch &amp; pha khí)</td>
+                                <td class="py-3.5 px-5 text-slate-300"><span class="font-mono text-emerald-bright">+4</span> phổ biến &amp; bền vững nhất</td>
+                                <td class="py-3.5 px-5 text-indigo font-semibold"><span class="font-mono text-indigo">+4</span> phổ biến &amp; bền vững nhất</td>
+                            </tr>
+                            <tr class="hover:bg-slate-900/60 transition-colors">
+                                <td class="py-3.5 px-5 font-medium text-slate-300">Bán kính nguyên tử / ion xu hướng</td>
+                                <td class="py-3.5 px-5 text-slate-200 bg-teal/5">Chịu co actini &amp; hiệu ứng tương đối tính mạnh ở Z = 104</td>
+                                <td class="py-3.5 px-5 text-slate-300">Bán kính ion Zr⁴⁺ gần bằng Hf⁴⁺ do co lantan</td>
+                                <td class="py-3.5 px-5 text-slate-300">Bán kính ion Hf⁴⁺ ~71 pm (phối trí 6), sát với Zr⁴⁺ (~72 pm)</td>
+                            </tr>
+                            <tr class="hover:bg-slate-900/60 transition-colors">
+                                <td class="py-3.5 px-5 font-medium text-slate-300">Tính chất hóa học đặc trưng</td>
+                                <td class="py-3.5 px-5 text-white bg-teal/5">Tạo RfCl₄ bay hơi &amp; phức RfCl₆²⁻ / RfF₆²⁻; nghiên cứu nguyên tử đơn lẻ</td>
+                                <td class="py-3.5 px-5 text-slate-300">Kim loại chuyển tiếp d bền ăn mòn, tạo ZrCl₄, ZrO₂, phức florua/clorua</td>
+                                <td class="py-3.5 px-5 text-slate-300">Kim loại chuyển tiếp d chịu nhiệt cao, tạo HfCl₄, HfO₂, hóa tính rất gần Zr</td>
+                            </tr>
+                            <tr class="hover:bg-slate-900/60 transition-colors">
+                                <td class="py-3.5 px-5 font-medium text-slate-300">Đồng vị tiêu biểu &amp; độ bền hạt nhân</td>
+                                <td class="py-3.5 px-5 font-mono text-teal-bright font-bold bg-teal/5">²⁶⁷Rf (~1,3 giờ), ²⁶⁵Rf, ²⁶¹Rf (~65 s) — hoàn toàn phóng xạ tổng hợp</td>
+                                <td class="py-3.5 px-5 font-mono text-emerald-bright">⁹⁰Zr, ⁹¹Zr, ⁹²Zr, ⁹⁴Zr (bền); ⁹⁶Zr (T₁/₂ ≈ 2,0 × 10¹⁹ năm)</td>
+                                <td class="py-3.5 px-5 font-mono text-indigo">¹⁷⁷Hf, ¹⁷⁸Hf, ¹⁷⁹Hf, ¹⁸⁰Hf (bền); ¹⁷⁴Hf (T₁/₂ ≈ 2,0 × 10¹⁵ năm)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Hướng dẫn an toàn phóng xạ & máy gia tốc (#safety) -->
+    <section id="safety" class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gradient-to-r from-red-950/50 via-abyss to-obsidian border border-red-500/35 rounded-3xl p-6 sm:p-8">
+                <div class="flex flex-col md:flex-row items-start gap-5">
+                    <div class="w-12 h-12 rounded-2xl bg-red-500/20 border border-red-500/40 flex items-center justify-center text-red-400 shrink-0">
+                        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                            <line x1="12" y1="9" x2="12" y2="13"></line>
+                            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                        </svg>
+                    </div>
+                    <div class="space-y-2 flex-1">
+                        <h3 class="font-display text-xl font-bold text-white">An Toàn Phóng Xạ, Buồng Găng Tay Kín &amp; Quy Trình Máy Gia Tốc</h3>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            Nghiên cứu tổng hợp và hóa học của <strong class="text-red-300">Rutherfordi</strong> và các đồng vị liên quan tiềm ẩn rủi ro bức xạ cao, đặc biệt là <strong class="text-white">kiểm soát nhiễm bẩn alpha và phân hạch tự phát (SF)</strong> (phát ra mảnh phân hạch năng lượng lớn, neutron và tia gamma thứ cấp từ bia actini hoặc sản phẩm phân rã). Mọi thao tác chuẩn bị bia phóng xạ và xử lý vật liệu siêu nặng phải thực hiện trong <strong class="text-white">buồng găng tay kín (glovebox)</strong> có kiểm soát áp suất âm, hệ thống lọc HEPA/hấp phụ phù hợp và giám sát nhiễm bẩn bề mặt/không khí liên tục. Đồng thời, vận hành tại <strong class="text-white">cơ sở máy gia tốc hạt nhân</strong> đòi hỏi tường chắn bức xạ dày, khóa liên động an toàn chùm tia, kiểm soát liều kế cá nhân và tuân thủ nghiêm ngặt quy trình an toàn phóng xạ. <em class="text-slate-400">Lưu ý: Mọi mô phỏng và dữ liệu trên trang web này chỉ phục vụ học tập và trực quan hóa khoa học 2D.</em>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer gọn gàng bằng tiếng Việt -->
+    <footer class="bg-obsidian border-t border-slate-800/80 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-400">
+            <div class="flex items-center gap-2.5">
+                <span class="px-2.5 py-0.5 rounded bg-teal/15 border border-teal-bright/40 font-mono font-bold text-teal-bright text-xs">104 Rf</span>
+                <span>Trang thông tin khoa học trực quan về nguyên tố Rutherfordi</span>
+            </div>
+            <div class="text-xs text-slate-500">
+                Tài liệu giáo dục STEM · Mô hình Bohr 2D &amp; Phòng thí nghiệm ảo 2D
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript điều khiển giao diện & 3 mô phỏng HTML5 Canvas 2D -->
+    <script>
+        // Điều khiển menu di động đáp ứng
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // =========================================================================
+        // 1. MÔ HÌNH NGUYÊN TỬ BOHR 2D (267Rf: 104 p+, 163 n0, 104 e- [2,8,18,32,32,10,2])
+        // =========================================================================
+        const rfAtomCanvas = document.getElementById('rfAtomCanvas');
+        const rfAtomCtx = rfAtomCanvas.getContext('2d');
+        const rfAtomBox = document.getElementById('rf-atom-canvas-box');
+
+        const rfShells = [
+            {
+                id: 0,
+                shortName: 'K (n=1)',
+                label: 'Lớp K (n = 1)',
+                subshells: '1s²',
+                capacity: 2,
+                electrons: 2,
+                role: 'Lớp sát hạt nhân +104 nhất; chịu lực hút tĩnh điện lớn và hiệu ứng tương đối tính mạnh.',
+                color: '#2dd4bf',
+                speed: 1.65
+            },
+            {
+                id: 1,
+                shortName: 'L (n=2)',
+                label: 'Lớp L (n = 2)',
+                subshells: '2s² 2p⁶',
+                capacity: 8,
+                electrons: 8,
+                role: 'Lớp L bão hòa 8 electron, góp phần tạo lớp chắn điện tích hạt nhân.',
+                color: '#22d3ee',
+                speed: -1.25
+            },
+            {
+                id: 2,
+                shortName: 'M (n=3)',
+                label: 'Lớp M (n = 3)',
+                subshells: '3s² 3p⁶ 3d¹⁰',
+                capacity: 18,
+                electrons: 18,
+                role: 'Lớp M bão hòa 18 electron trong cấu trúc lõi của nguyên tố siêu nặng.',
+                color: '#34d399',
+                speed: 0.98
+            },
+            {
+                id: 3,
+                shortName: 'N (n=4)',
+                label: 'Lớp N (n = 4)',
+                subshells: '4s² 4p⁶ 4d¹⁰ 4f¹⁴',
+                capacity: 32,
+                electrons: 32,
+                role: 'Lớp N bão hòa đủ 32 electron với phân lớp 4f¹⁴ lấp đầy.',
+                color: '#818cf8',
+                speed: -0.78
+            },
+            {
+                id: 4,
+                shortName: 'O (n=5)',
+                label: 'Lớp O (n = 5)',
+                subshells: '5s² 5p⁶ 5d¹⁰ 5f¹⁴',
+                capacity: 32,
+                electrons: 32,
+                role: 'Lớp O bão hòa 32 electron; dãy 5f¹⁴ đã hoàn tất trước khi mở đầu dãy 6d tại Rf.',
+                color: '#67e8f9',
+                speed: 0.62
+            },
+            {
+                id: 5,
+                shortName: 'P (n=6)',
+                label: 'Lớp P (n = 6)',
+                subshells: '6s² 6p⁶ 6d²',
+                capacity: 18,
+                electrons: 10,
+                role: 'Chứa 10 electron (6s² 6p⁶ và 2 electron 6d² hóa trị mở đầu Nhóm 4).',
+                color: '#10b981',
+                speed: -0.48
+            },
+            {
+                id: 6,
+                shortName: 'Q (n=7)',
+                label: 'Lớp Q (n = 7)',
+                subshells: '7s²',
+                capacity: 2,
+                electrons: 2,
+                role: 'Lớp ngoài cùng 7s² (2 electron); cùng với 6d² tạo trạng thái oxi hóa đặc trưng +4 của Rf.',
+                color: '#a5b4fc',
+                speed: 0.36
+            }
+        ];
+
+        let rfOrbitPlaying = true;
+        let rfOrbitSpeed = 1.0;
+        let selectedRfShell = null; // null: Tất cả 7 lớp, 0..6: K..Q
+        let lastRfAtomTs = 0;
+        let rfShellAngles = rfShells.map((_, i) => i * 0.72);
+
+        // 'ground' (267Rf) | 'alpha' (263No + α) | 'sf' (mảnh nhẹ + mảnh nặng + n)
+        let rfSimMode = 'ground';
+        let rfAlphaParticle = null;
+        let rfSfFragments = null;
+        let rfShock = { radius: 0, alpha: 0, color: 'rgba(45, 212, 191, 0.92)' };
+
+        const rfNucleons = [];
+        for (let i = 0; i < 64; i++) {
+            const r = Math.sqrt(i / 64) * 15;
+            const theta = i * 2.39996;
+            rfNucleons.push({
+                x: Math.cos(theta) * r,
+                y: Math.sin(theta) * r,
+                isProton: i < 25
+            });
+        }
+
+        const rfShellGridEl = document.getElementById('rf-shell-grid');
+        const rfShellInfoEl = document.getElementById('rf-shell-info');
+        const rfAtomTitleEl = document.getElementById('rf-atom-title');
+        const rfAtomSubEl = document.getElementById('rf-atom-sub');
+        const rfNucHeadingEl = document.getElementById('rf-nuc-heading');
+        const rfNucBadgeEl = document.getElementById('rf-nuc-badge');
+        const rfProtonValEl = document.getElementById('rf-proton-val');
+        const rfProtonSubEl = document.getElementById('rf-proton-sub');
+        const rfNeutronValEl = document.getElementById('rf-neutron-val');
+        const rfNeutronSubEl = document.getElementById('rf-neutron-sub');
+        const rfStatusBoxEl = document.getElementById('rf-status-box');
+
+        function updateRfShellDetail() {
+            if (selectedRfShell === null) {
+                rfShellInfoEl.innerHTML = `
+                    <div class="font-bold text-teal-bright">Tất cả 7 lớp · Tổng 104 electron [2, 8, 18, 32, 32, 10, 2]</div>
+                    <div>Cấu hình hóa trị: <span class="font-mono text-cyan">[Rn] 5f¹⁴ 6d² 7s²</span> · Nhóm 4, Chu kỳ 7</div>
+                    <div class="text-slate-400">Nhấp trực tiếp lên quỹ đạo 2D trên canvas hoặc chọn từng nút lớp (K–Q) để xem số electron từng lớp.</div>
+                `;
+            } else {
+                const s = rfShells[selectedRfShell];
+                rfShellInfoEl.innerHTML = `
+                    <div class="font-bold" style="color:${s.color}">${s.label} (${s.shortName})</div>
+                    <div class="grid grid-cols-2 gap-2 font-mono text-[11px] bg-abyss/90 p-2 rounded-lg border border-slate-800">
+                        <div>Phân lớp: <span class="text-teal-bright font-bold">${s.subshells}</span></div>
+                        <div>Sức chứa: <span class="text-slate-200 font-bold">${s.capacity} e⁻</span></div>
+                        <div class="col-span-2">Electron ở ²⁶⁷Rf: <span class="text-cyan font-bold">${s.electrons} e⁻</span></div>
+                    </div>
+                    <div class="text-slate-300">${s.role}</div>
+                `;
+            }
+        }
+
+        function renderRfShellGrid() {
+            rfShellGridEl.innerHTML = '';
+
+            const allBtn = document.createElement('button');
+            allBtn.type = 'button';
+            const isAll = selectedRfShell === null;
+            allBtn.className = `px-2.5 py-2 rounded-xl border text-left transition-all ${
+                isAll ? 'bg-slate-800 border-teal-bright shadow-md' : 'bg-obsidian/80 hover:bg-abyss border-slate-800'
+            }`;
+            allBtn.innerHTML = `
+                <div class="flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-teal-bright to-indigo shrink-0"></span>
+                    <span class="text-[11px] font-bold text-white truncate">Tất cả 7 lớp</span>
+                </div>
+                <div class="font-mono text-xs text-teal-bright mt-1">104 e⁻</div>
+            `;
+            allBtn.addEventListener('click', () => {
+                selectedRfShell = null;
+                renderRfShellGrid();
+                updateRfShellDetail();
+            });
+            rfShellGridEl.appendChild(allBtn);
+
+            rfShells.forEach((shell, idx) => {
+                const isSel = selectedRfShell === idx;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `px-2.5 py-2 rounded-xl border text-left transition-all ${
+                    isSel ? 'bg-slate-800 border-teal-bright shadow-md' : 'bg-obsidian/80 hover:bg-abyss border-slate-800'
+                }`;
+                btn.innerHTML = `
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color:${shell.color};box-shadow:0 0 6px ${shell.color}"></span>
+                        <span class="text-[11px] font-bold text-white truncate">${shell.shortName}</span>
+                    </div>
+                    <div class="font-mono text-xs text-cyan mt-1">${shell.electrons} e⁻</div>
+                `;
+                btn.addEventListener('click', () => {
+                    selectedRfShell = idx;
+                    renderRfShellGrid();
+                    updateRfShellDetail();
+                });
+                rfShellGridEl.appendChild(btn);
+            });
+        }
+
+        function setRfSimMode(mode) {
+            rfSimMode = mode;
+            const w = rfAtomBox.clientWidth || 460;
+            const h = rfAtomBox.clientHeight || 460;
+            const cx = w / 2;
+            const cy = h / 2;
+
+            if (mode === 'ground') {
+                rfAlphaParticle = null;
+                rfSfFragments = null;
+                rfShock = { radius: 0, alpha: 0, color: 'rgba(45, 212, 191, 0.92)' };
+                rfNucHeadingEl.textContent = 'Hạt nhân ²⁶⁷Rf';
+                rfNucBadgeEl.textContent = 'Z = 104 · N = 163 · A = 267';
+                rfNucBadgeEl.className = 'text-[11px] font-mono px-2.5 py-0.5 rounded bg-teal/15 text-teal-bright border border-teal-bright/35';
+                rfProtonValEl.textContent = '104';
+                rfProtonSubEl.textContent = 'Điện tích hạt nhân +104';
+                rfNeutronValEl.textContent = '163';
+                rfNeutronSubEl.textContent = 'Số khối A = 267';
+                rfAtomTitleEl.textContent = '²⁶⁷Rf · 104 p⁺ · 163 n⁰ · 104 e⁻';
+                rfAtomSubEl.textContent = '7 lớp: [2, 8, 18, 32, 32, 10, 2]';
+                rfStatusBoxEl.innerHTML = 'Đang hiển thị trạng thái cơ bản <span class="font-mono text-teal-bright">²⁶⁷Rf</span> (104 p⁺, 163 n⁰, 104 e⁻). Chọn <em>Phân rã alpha</em> hoặc <em>Phân hạch tự phát SF</em> để quan sát quá trình hạt nhân.';
+            } else if (mode === 'alpha') {
+                rfSfFragments = null;
+                const ang = -0.55;
+                rfAlphaParticle = {
+                    x: cx,
+                    y: cy,
+                    vx: Math.cos(ang) * 255,
+                    vy: Math.sin(ang) * 255,
+                    trail: []
+                };
+                rfShock = { radius: 18, alpha: 0.95, color: 'rgba(34, 211, 238, 0.95)' };
+                rfNucHeadingEl.textContent = 'Sản phẩm ²⁶³No (Sau phân rã α)';
+                rfNucBadgeEl.textContent = 'Z = 102 · N = 161 · A = 263';
+                rfNucBadgeEl.className = 'text-[11px] font-mono px-2.5 py-0.5 rounded bg-cyan/20 text-cyan border border-cyan/50';
+                rfProtonValEl.textContent = '102';
+                rfProtonSubEl.textContent = 'Giảm 2 proton (theo hạt α)';
+                rfNeutronValEl.textContent = '161';
+                rfNeutronSubEl.textContent = 'Giảm 2 neutron (số khối A = 263)';
+                rfAtomTitleEl.textContent = '²⁶⁷Rf → ²⁶³No + α (102 p⁺, 161 n⁰)';
+                rfAtomSubEl.textContent = 'Hạt nhân con Nobeli-263 + hạt alpha (⁴He²⁺)';
+                rfStatusBoxEl.innerHTML = 'Phân rã alpha: <span class="font-mono text-cyan font-bold">²⁶⁷Rf → ²⁶³No + α</span>. Hạt nhân chuyển sang <span class="font-mono text-white">²⁶³No</span> (Z = 102, N = 161) và giải phóng hạt α.';
+            } else {
+                rfAlphaParticle = null;
+                rfSfFragments = {
+                    light: { x: cx, y: cy, vx: -155, vy: -115, label: 'Mảnh nhẹ (~108)' },
+                    heavy: { x: cx, y: cy, vx: 145, vy: 110, label: 'Mảnh nặng (~156)' },
+                    neutrons: [
+                        { x: cx, y: cy, vx: 195, vy: -140 },
+                        { x: cx, y: cy, vx: -185, vy: 145 },
+                        { x: cx, y: cy, vx: 210, vy: 25 }
+                    ]
+                };
+                rfShock = { radius: 18, alpha: 0.98, color: 'rgba(129, 140, 248, 0.98)' };
+                rfNucHeadingEl.textContent = 'Phân hạch tự phát SF (²⁶⁷Rf)';
+                rfNucBadgeEl.textContent = 'Mảnh nhẹ + Mảnh nặng + n';
+                rfNucBadgeEl.className = 'text-[11px] font-mono px-2.5 py-0.5 rounded bg-indigo/20 text-indigo border border-indigo/50';
+                rfProtonValEl.textContent = 'Tách';
+                rfProtonSubEl.textContent = 'Phân chia điện tích giữa 2 mảnh';
+                rfNeutronValEl.textContent = '+ n';
+                rfNeutronSubEl.textContent = 'Giải phóng neutron tức thời';
+                rfAtomTitleEl.textContent = '²⁶⁷Rf → Mảnh nhẹ + Mảnh nặng + n';
+                rfAtomSubEl.textContent = 'Phân hạch tự phát đặc trưng của hạt nhân siêu nặng';
+                rfStatusBoxEl.innerHTML = 'Phân hạch tự phát (SF): <span class="font-mono text-indigo font-bold">²⁶⁷Rf → mảnh nhẹ + mảnh nặng + n</span>. Hạt nhân siêu nặng tách thành hai mảnh phân hạch cùng các neutron tự do.';
+            }
+        }
+
+        document.getElementById('rfModeGroundBtn').addEventListener('click', () => setRfSimMode('ground'));
+        document.getElementById('rfModeAlphaBtn').addEventListener('click', () => setRfSimMode('alpha'));
+        document.getElementById('rfModeSfBtn').addEventListener('click', () => setRfSimMode('sf'));
+
+        function resizeRfAtomCanvas() {
+            const rect = rfAtomBox.getBoundingClientRect();
+            if (rect.width === 0) return;
+            const dpr = window.devicePixelRatio || 1;
+            rfAtomCanvas.width = rect.width * dpr;
+            rfAtomCanvas.height = rect.height * dpr;
+            rfAtomCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function drawRfAtom(timestamp) {
+            if (!lastRfAtomTs) lastRfAtomTs = timestamp;
+            const dt = Math.min(0.05, (timestamp - lastRfAtomTs) / 1000);
+            lastRfAtomTs = timestamp;
+
+            const width = rfAtomBox.clientWidth;
+            const height = rfAtomBox.clientHeight;
+            const cx = width / 2;
+            const cy = height / 2;
+            const maxRadius = Math.min(cx, cy) - 20;
+            const innerStart = Math.max(24, maxRadius * 0.17);
+            const ringStep = (maxRadius - innerStart) / (rfShells.length - 1);
+
+            rfAtomCtx.clearRect(0, 0, width, height);
+
+            // Trục tọa độ 2D
+            rfAtomCtx.strokeStyle = 'rgba(148, 163, 184, 0.06)';
+            rfAtomCtx.lineWidth = 1;
+            rfAtomCtx.beginPath();
+            rfAtomCtx.moveTo(cx, 12);
+            rfAtomCtx.lineTo(cx, height - 12);
+            rfAtomCtx.moveTo(12, cy);
+            rfAtomCtx.lineTo(width - 12, cy);
+            rfAtomCtx.stroke();
+
+            if (rfOrbitPlaying) {
+                rfShells.forEach((s, i) => {
+                    rfShellAngles[i] += s.speed * rfOrbitSpeed * dt;
+                });
+            }
+
+            if (rfShock.alpha > 0) {
+                rfShock.radius += dt * 210;
+                rfShock.alpha = Math.max(0, rfShock.alpha - dt * 0.72);
+                rfAtomCtx.beginPath();
+                rfAtomCtx.arc(cx, cy, rfShock.radius, 0, Math.PI * 2);
+                rfAtomCtx.strokeStyle = rfShock.color.replace(/[\d.]+\)$/, `${rfShock.alpha})`);
+                rfAtomCtx.lineWidth = 3.5;
+                rfAtomCtx.stroke();
+            }
+
+            // Vẽ 7 quỹ đạo tròn đồng tâm & electron
+            rfShells.forEach((shell, idx) => {
+                const r = innerStart + idx * ringStep;
+                const isSel = selectedRfShell === idx;
+                const isDimmed = selectedRfShell !== null && !isSel;
+
+                rfAtomCtx.beginPath();
+                rfAtomCtx.arc(cx, cy, r, 0, Math.PI * 2);
+                if (isSel) {
+                    rfAtomCtx.strokeStyle = shell.color;
+                    rfAtomCtx.lineWidth = 2.4;
+                } else if (isDimmed) {
+                    rfAtomCtx.strokeStyle = 'rgba(148, 163, 184, 0.10)';
+                    rfAtomCtx.lineWidth = 1;
+                } else {
+                    rfAtomCtx.strokeStyle = 'rgba(148, 163, 184, 0.24)';
+                    rfAtomCtx.lineWidth = 1.15;
+                }
+                rfAtomCtx.stroke();
+
+                const eRadius = (idx === 5 || idx === 6) ? 4.0 : (shell.electrons > 20 ? 2.3 : 2.9);
+                for (let e = 0; e < shell.electrons; e++) {
+                    const theta = rfShellAngles[idx] + (e * Math.PI * 2) / shell.electrons;
+                    const ex = cx + Math.cos(theta) * r;
+                    const ey = cy + Math.sin(theta) * r;
+
+                    rfAtomCtx.beginPath();
+                    rfAtomCtx.arc(ex, ey, isSel ? eRadius + 1 : eRadius, 0, Math.PI * 2);
+                    rfAtomCtx.fillStyle = isDimmed ? 'rgba(148, 163, 184, 0.28)' : shell.color;
+                    rfAtomCtx.fill();
+                }
+            });
+
+            // Hào quang hạt nhân 2D
+            const nucGrad = rfAtomCtx.createRadialGradient(cx, cy, 2, cx, cy, 28);
+            nucGrad.addColorStop(
+                0,
+                rfSimMode === 'alpha'
+                    ? 'rgba(34, 211, 238, 0.72)'
+                    : (rfSimMode === 'sf' ? 'rgba(129, 140, 248, 0.72)' : 'rgba(45, 212, 191, 0.72)')
+            );
+            nucGrad.addColorStop(0.6, 'rgba(16, 185, 129, 0.20)');
+            nucGrad.addColorStop(1, 'rgba(7, 11, 20, 0)');
+            rfAtomCtx.beginPath();
+            rfAtomCtx.arc(cx, cy, 28, 0, Math.PI * 2);
+            rfAtomCtx.fillStyle = nucGrad;
+            rfAtomCtx.fill();
+
+            if (rfSimMode !== 'sf') {
+                rfNucleons.forEach(n => {
+                    rfAtomCtx.beginPath();
+                    rfAtomCtx.arc(cx + n.x * 0.85, cy + n.y * 0.85, 2.8, 0, Math.PI * 2);
+                    rfAtomCtx.fillStyle = n.isProton ? '#fb7185' : '#cbd5e1';
+                    rfAtomCtx.fill();
+                });
+
+                rfAtomCtx.fillStyle = '#ffffff';
+                rfAtomCtx.font = 'bold 10px "JetBrains Mono", monospace';
+                rfAtomCtx.textAlign = 'center';
+                rfAtomCtx.textBaseline = 'middle';
+                rfAtomCtx.fillText(rfSimMode === 'alpha' ? '²⁶³No' : '²⁶⁷Rf', cx, cy);
+            }
+
+            // Hạt alpha bay ra khi phân rã α
+            if (rfAlphaParticle) {
+                rfAlphaParticle.trail.push({ x: rfAlphaParticle.x, y: rfAlphaParticle.y });
+                if (rfAlphaParticle.trail.length > 26) rfAlphaParticle.trail.shift();
+                rfAlphaParticle.x += rfAlphaParticle.vx * dt;
+                rfAlphaParticle.y += rfAlphaParticle.vy * dt;
+
+                for (let t = 0; t < rfAlphaParticle.trail.length; t++) {
+                    const pt = rfAlphaParticle.trail[t];
+                    const ratio = (t + 1) / rfAlphaParticle.trail.length;
+                    rfAtomCtx.beginPath();
+                    rfAtomCtx.arc(pt.x, pt.y, 4 * ratio, 0, Math.PI * 2);
+                    rfAtomCtx.fillStyle = `rgba(34, 211, 238, ${ratio * 0.65})`;
+                    rfAtomCtx.fill();
+                }
+
+                const ax = rfAlphaParticle.x;
+                const ay = rfAlphaParticle.y;
+                const dots = [
+                    { dx: -3.5, dy: -3.5, p: true },
+                    { dx: 3.5,  dy: 3.5,  p: true },
+                    { dx: 3.5,  dy: -3.5, p: false },
+                    { dx: -3.5, dy: 3.5,  p: false }
+                ];
+                dots.forEach(o => {
+                    rfAtomCtx.beginPath();
+                    rfAtomCtx.arc(ax + o.dx, ay + o.dy, 3.2, 0, Math.PI * 2);
+                    rfAtomCtx.fillStyle = o.p ? '#fb7185' : '#f8fafc';
+                    rfAtomCtx.fill();
+                });
+
+                rfAtomCtx.fillStyle = '#67e8f9';
+                rfAtomCtx.font = 'bold 11px "JetBrains Mono", monospace';
+                rfAtomCtx.textAlign = 'left';
+                rfAtomCtx.fillText('α', Math.min(width - 40, ax + 10), Math.max(20, ay - 8));
+
+                if (ax > width + 30 || ay < -30 || ax < -30 || ay > height + 30) {
+                    rfAlphaParticle.x = cx;
+                    rfAlphaParticle.y = cy;
+                    rfAlphaParticle.trail = [];
+                }
+            }
+
+            // Hai mảnh phân hạch & neutron khi phân hạch tự phát SF
+            if (rfSfFragments) {
+                const { light, heavy, neutrons } = rfSfFragments;
+                light.x += light.vx * dt;
+                light.y += light.vy * dt;
+                heavy.x += heavy.vx * dt;
+                heavy.y += heavy.vy * dt;
+
+                rfAtomCtx.beginPath();
+                rfAtomCtx.arc(light.x, light.y, 11, 0, Math.PI * 2);
+                rfAtomCtx.fillStyle = '#2dd4bf';
+                rfAtomCtx.fill();
+
+                rfAtomCtx.beginPath();
+                rfAtomCtx.arc(heavy.x, heavy.y, 14, 0, Math.PI * 2);
+                rfAtomCtx.fillStyle = '#818cf8';
+                rfAtomCtx.fill();
+
+                rfAtomCtx.fillStyle = '#ffffff';
+                rfAtomCtx.font = 'bold 9.5px "JetBrains Mono", monospace';
+                rfAtomCtx.textAlign = 'center';
+                rfAtomCtx.fillText('Nhẹ', light.x, light.y - 16);
+                rfAtomCtx.fillText('Nặng', heavy.x, heavy.y + 22);
+
+                neutrons.forEach(n => {
+                    n.x += n.vx * dt;
+                    n.y += n.vy * dt;
+                    rfAtomCtx.beginPath();
+                    rfAtomCtx.arc(n.x, n.y, 3.5, 0, Math.PI * 2);
+                    rfAtomCtx.fillStyle = '#f8fafc';
+                    rfAtomCtx.fill();
+                });
+
+                if (light.x < -30 || heavy.x > width + 30) {
+                    light.x = cx;
+                    light.y = cy;
+                    heavy.x = cx;
+                    heavy.y = cy;
+                    neutrons.forEach(n => {
+                        n.x = cx;
+                        n.y = cy;
+                    });
+                }
+            }
+
+            requestAnimationFrame(drawRfAtom);
+        }
+
+        rfAtomCanvas.addEventListener('click', (e) => {
+            const rect = rfAtomCanvas.getBoundingClientRect();
+            const dist = Math.hypot((e.clientX - rect.left) - rect.width / 2, (e.clientY - rect.top) - rect.height / 2);
+            const maxRadius = Math.min(rect.width / 2, rect.height / 2) - 20;
+            const innerStart = Math.max(24, maxRadius * 0.17);
+            const ringStep = (maxRadius - innerStart) / (rfShells.length - 1);
+
+            let closest = -1;
+            let minDiff = 16;
+            rfShells.forEach((_, idx) => {
+                const diff = Math.abs(dist - (innerStart + idx * ringStep));
+                if (diff < minDiff) {
+                    minDiff = diff;
+                    closest = idx;
+                }
+            });
+
+            if (closest !== -1) {
+                selectedRfShell = closest;
+                renderRfShellGrid();
+                updateRfShellDetail();
+            }
+        });
+
+        const rfToggleOrbitBtn = document.getElementById('rfToggleOrbitBtn');
+        const rfPlayLabelEl = document.getElementById('rf-play-label');
+        const rfSpeedSlider = document.getElementById('rfSpeedSlider');
+        const rfSpeedReadout = document.getElementById('rfSpeedReadout');
+
+        rfToggleOrbitBtn.addEventListener('click', () => {
+            rfOrbitPlaying = !rfOrbitPlaying;
+            rfPlayLabelEl.textContent = rfOrbitPlaying ? 'Tạm dừng' : 'Tiếp tục';
+        });
+
+        rfSpeedSlider.addEventListener('input', (e) => {
+            rfOrbitSpeed = parseFloat(e.target.value);
+            rfSpeedReadout.textContent = rfOrbitSpeed.toFixed(1) + 'x';
+        });
+
+        // =========================================================================
+        // 2. PHÒNG THÍ NGHIỆM ẢO 2D (2 CHẾ ĐỘ: PHÂN RÃ & HÓA HỌC Rf4+)
+        // =========================================================================
+        const rfLabTabDecayBtn = document.getElementById('rfLabTabDecayBtn');
+        const rfLabTabChemBtn = document.getElementById('rfLabTabChemBtn');
+        const rfLabPanelDecay = document.getElementById('rf-lab-panel-decay');
+        const rfLabPanelChem = document.getElementById('rf-lab-panel-chem');
+
+        rfLabTabDecayBtn.addEventListener('click', () => {
+            rfLabPanelDecay.classList.remove('hidden');
+            rfLabPanelChem.classList.add('hidden');
+            rfLabTabDecayBtn.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-teal-bright to-cyan text-slate-950 shadow-md transition-all flex items-center gap-2';
+            rfLabTabChemBtn.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition-all flex items-center gap-2';
+            resizeRfDecayCanvas();
+        });
+
+        rfLabTabChemBtn.addEventListener('click', () => {
+            rfLabPanelChem.classList.remove('hidden');
+            rfLabPanelDecay.classList.add('hidden');
+            rfLabTabChemBtn.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-teal-bright to-cyan text-slate-950 shadow-md transition-all flex items-center gap-2';
+            rfLabTabDecayBtn.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition-all flex items-center gap-2';
+            resizeRfChemCanvas();
+        });
+
+        // --- Chế độ 1: Phân rã 267Rf & 261Rf ---
+        const rfDecayCanvas = document.getElementById('rfDecayCanvas');
+        const rfDecayCtx = rfDecayCanvas.getContext('2d');
+        const rfDecayCanvasBox = document.getElementById('rf-decay-canvas-box');
+
+        const iso267RfBtn = document.getElementById('iso267RfBtn');
+        const iso261RfBtn = document.getElementById('iso261RfBtn');
+        const rfDecayRunBtn = document.getElementById('rfDecayRunBtn');
+        const rfDecayResetBtn = document.getElementById('rfDecayResetBtn');
+        const rfN0Slider = document.getElementById('rfN0Slider');
+        const rfN0Readout = document.getElementById('rfN0Readout');
+        const rfTimeSlider = document.getElementById('rfTimeSlider');
+        const rfTimeLabel = document.getElementById('rfTimeLabel');
+        const rfTimeReadout = document.getElementById('rfTimeReadout');
+
+        const rfDecayBadgeEl = document.getElementById('rf-decay-badge');
+        const rfRemValEl = document.getElementById('rf-rem-val');
+        const rfRemPctEl = document.getElementById('rf-rem-pct');
+        const rfDecValEl = document.getElementById('rf-dec-val');
+        const rfDecPctEl = document.getElementById('rf-dec-pct');
+        const rfActValEl = document.getElementById('rf-act-val');
+        const rfLambdaSubEl = document.getElementById('rf-lambda-sub');
+        const rfDecayNoteEl = document.getElementById('rf-decay-note');
+
+        let selectedRfIso = '267Rf'; // '267Rf' (T1/2 = 1.30 giờ) | '261Rf' (T1/2 = 65.0 giây)
+        let isRfDecayRunning = false;
+        let lastRfDecayTs = 0;
+
+        const rfChamberParticles = Array.from({ length: 16 }, (_, i) => ({
+            phase: i / 16,
+            isSfOrEc: i % 3 === 1,
+            angle: ((i % 7) - 3) * 0.22,
+            speed: 0.5 + (i % 4) * 0.08
+        }));
+
+        function formatSciRf(num) {
+            if (!isFinite(num) || num <= 0) return '0';
+            const exp = Math.floor(Math.log10(num));
+            const mant = num / Math.pow(10, exp);
+            return `${mant.toFixed(2).replace('.', ',')} × 10^${exp}`;
+        }
+
+        function setRfIso(iso) {
+            selectedRfIso = iso;
+            const activeCls = 'px-3 py-1.5 rounded-lg text-xs font-mono font-bold bg-teal/20 text-teal-bright border border-teal-bright/50 transition-all';
+            const idleCls = 'px-3 py-1.5 rounded-lg text-xs font-mono font-semibold text-slate-400 hover:text-white border border-transparent transition-all';
+
+            iso267RfBtn.className = iso === '267Rf' ? activeCls : idleCls;
+            iso261RfBtn.className = iso === '261Rf' ? activeCls : idleCls;
+
+            if (iso === '267Rf') {
+                rfTimeSlider.max = '5.2';
+                rfTimeSlider.step = '0.02';
+                rfTimeSlider.value = '1.3';
+                rfTimeLabel.textContent = 'Thời gian t (0 – 5,20 giờ):';
+                rfDecayBadgeEl.textContent = '²⁶⁷Rf · T₁/₂ ≈ 1,30 GIỜ';
+                rfDecayNoteEl.innerHTML = 'Đồng vị <span class="font-mono text-teal-bright">²⁶⁷Rf</span> (<span class="font-mono text-white">T₁/₂ ≈ 1,30 giờ</span>) có chu kỳ bán rã dài trong dãy đồng vị Rutherfordi và phân rã chủ yếu qua phân hạch tự phát (SF) cùng một phần nhỏ nhánh α. Trong khi đó <span class="font-mono text-cyan">²⁶¹Rf</span> (<span class="font-mono text-white">T₁/₂ ≈ 65,0 giây</span>) phân rã chủ yếu theo nhánh α sang <span class="font-mono text-slate-200">²⁵⁷No</span>.';
+            } else {
+                rfTimeSlider.max = '260';
+                rfTimeSlider.step = '1';
+                rfTimeSlider.value = '65';
+                rfTimeLabel.textContent = 'Thời gian t (0 – 260,0 giây):';
+                rfDecayBadgeEl.textContent = '²⁶¹Rf · T₁/₂ ≈ 65,0 GIÂY';
+                rfDecayNoteEl.innerHTML = '<span class="font-mono text-cyan">²⁶¹Rf</span> (<span class="font-mono text-white">T₁/₂ ≈ 65,0 giây</span>) là đồng vị quen thuộc trong các thực nghiệm hóa học dung dịch và sắc ký nhanh của Rutherfordi, phân rã chủ yếu qua nhánh α sang <span class="font-mono text-slate-200">²⁵⁷No</span>.';
+            }
+
+            updateRfDecayMetrics();
+        }
+
+        iso267RfBtn.addEventListener('click', () => setRfIso('267Rf'));
+        iso261RfBtn.addEventListener('click', () => setRfIso('261Rf'));
+
+        rfDecayRunBtn.addEventListener('click', () => {
+            isRfDecayRunning = !isRfDecayRunning;
+            rfDecayRunBtn.textContent = isRfDecayRunning ? 'Tạm dừng' : 'Chạy';
+        });
+
+        rfDecayResetBtn.addEventListener('click', () => {
+            isRfDecayRunning = false;
+            rfDecayRunBtn.textContent = 'Chạy';
+            rfTimeSlider.value = '0';
+            updateRfDecayMetrics();
+        });
+
+        function updateRfDecayMetrics() {
+            const expVal = parseFloat(rfN0Slider.value);
+            const n0 = Math.pow(10, expVal);
+            const expInt = Math.floor(expVal);
+            const mantInt = Math.pow(10, expVal - expInt);
+            rfN0Readout.textContent = `${mantInt.toFixed(2).replace('.', ',')} × 10^${expInt} hạt`;
+
+            const tRaw = parseFloat(rfTimeSlider.value);
+            const is267 = selectedRfIso === '267Rf';
+            const tHalfRaw = is267 ? 1.30 : 65.0;
+            const cycles = tRaw / tHalfRaw;
+            const remFrac = Math.pow(0.5, cycles);
+            const decFrac = 1 - remFrac;
+
+            const remN = n0 * remFrac;
+            const decN = n0 * decFrac;
+
+            const tHalfSec = is267 ? 1.30 * 3600 : 65.0;
+            const lambda = Math.LN2 / tHalfSec;
+            const activityBq = lambda * remN;
+
+            rfTimeReadout.textContent = is267
+                ? `${tRaw.toFixed(2).replace('.', ',')} giờ (${cycles.toFixed(2).replace('.', ',')} T₁/₂)`
+                : `${tRaw.toFixed(0)} giây (${cycles.toFixed(2).replace('.', ',')} T₁/₂)`;
+
+            rfRemValEl.textContent = formatSciRf(remN);
+            rfRemPctEl.textContent = `${(remFrac * 100).toFixed(1).replace('.', ',')}% ban đầu`;
+            rfDecValEl.textContent = formatSciRf(decN);
+            rfDecPctEl.textContent = `${(decFrac * 100).toFixed(1).replace('.', ',')}% đã phân rã`;
+            rfActValEl.textContent = `${formatSciRf(activityBq)} Bq`;
+            rfLambdaSubEl.textContent = `λ = ln(2) / ${tHalfSec.toFixed(0)} s = ${formatSciRf(lambda)} s⁻¹`;
+        }
+
+        rfN0Slider.addEventListener('input', updateRfDecayMetrics);
+        rfTimeSlider.addEventListener('input', updateRfDecayMetrics);
+
+        function resizeRfDecayCanvas() {
+            const rect = rfDecayCanvasBox.getBoundingClientRect();
+            if (rect.width === 0) return;
+            const dpr = window.devicePixelRatio || 1;
+            rfDecayCanvas.width = rect.width * dpr;
+            rfDecayCanvas.height = rect.height * dpr;
+            rfDecayCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function drawRfDecaySimulation(timestamp) {
+            if (!lastRfDecayTs) lastRfDecayTs = timestamp;
+            const dt = Math.min(0.05, (timestamp - lastRfDecayTs) / 1000);
+            lastRfDecayTs = timestamp;
+
+            if (!rfLabPanelDecay.classList.contains('hidden')) {
+                if (isRfDecayRunning) {
+                    const maxT = parseFloat(rfTimeSlider.max);
+                    const stepT = maxT / 14;
+                    let nextT = parseFloat(rfTimeSlider.value) + stepT * dt;
+                    if (nextT >= maxT) {
+                        nextT = maxT;
+                        isRfDecayRunning = false;
+                        rfDecayRunBtn.textContent = 'Chạy';
+                    }
+                    rfTimeSlider.value = nextT.toFixed(2);
+                    updateRfDecayMetrics();
+                }
+
+                const width = rfDecayCanvasBox.clientWidth;
+                const height = rfDecayCanvasBox.clientHeight;
+                rfDecayCtx.clearRect(0, 0, width, height);
+
+                const padL = 48;
+                const padR = 24;
+                const padT = 56;
+                const graphH = height * 0.48;
+                const graphW = width - padL - padR;
+
+                // Đồ thị đường cong N(t) = N0 * (1/2)^(t/T1/2)
+                rfDecayCtx.strokeStyle = 'rgba(148, 163, 184, 0.22)';
+                rfDecayCtx.lineWidth = 1.2;
+                rfDecayCtx.beginPath();
+                rfDecayCtx.moveTo(padL, padT);
+                rfDecayCtx.lineTo(padL, padT + graphH);
+                rfDecayCtx.lineTo(padL + graphW, padT + graphH);
+                rfDecayCtx.stroke();
+
+                rfDecayCtx.beginPath();
+                for (let px = 0; px <= graphW; px += 4) {
+                    const tCycles = (px / graphW) * 4;
+                    const yVal = Math.pow(0.5, tCycles);
+                    const py = padT + graphH * (1 - yVal);
+                    if (px === 0) rfDecayCtx.moveTo(padL + px, py);
+                    else rfDecayCtx.lineTo(padL + px, py);
+                }
+                rfDecayCtx.strokeStyle = '#2dd4bf';
+                rfDecayCtx.lineWidth = 2.6;
+                rfDecayCtx.stroke();
+
+                const tHalfRaw = selectedRfIso === '267Rf' ? 1.30 : 65.0;
+                const curCycles = Math.min(4, Math.max(0, parseFloat(rfTimeSlider.value) / tHalfRaw));
+                const curFrac = Math.pow(0.5, curCycles);
+                const curX = padL + (curCycles / 4) * graphW;
+                const curY = padT + graphH * (1 - curFrac);
+
+                rfDecayCtx.setLineDash([4, 4]);
+                rfDecayCtx.strokeStyle = 'rgba(129, 140, 248, 0.55)';
+                rfDecayCtx.beginPath();
+                rfDecayCtx.moveTo(curX, curY);
+                rfDecayCtx.lineTo(curX, padT + graphH);
+                rfDecayCtx.stroke();
+                rfDecayCtx.setLineDash([]);
+
+                rfDecayCtx.beginPath();
+                rfDecayCtx.arc(curX, curY, 6, 0, Math.PI * 2);
+                rfDecayCtx.fillStyle = '#818cf8';
+                rfDecayCtx.fill();
+
+                rfDecayCtx.fillStyle = '#94a3b8';
+                rfDecayCtx.font = '10px "JetBrains Mono", monospace';
+                rfDecayCtx.textAlign = 'right';
+                rfDecayCtx.fillText('N₀', padL - 6, padT + 4);
+                rfDecayCtx.fillText('0,5N₀', padL - 6, padT + graphH * 0.5 + 3);
+                rfDecayCtx.fillText('0', padL - 6, padT + graphH);
+
+                // Buồng bức xạ 2D trực quan
+                const chTop = padT + graphH + 22;
+                const chH = height - chTop - 26;
+                rfDecayCtx.strokeStyle = 'rgba(148, 163, 184, 0.2)';
+                rfDecayCtx.beginPath();
+                rfDecayCtx.roundRect(padL, chTop, graphW, chH, 12);
+                rfDecayCtx.stroke();
+
+                const srcX = padL + 38;
+                const srcY = chTop + chH / 2;
+
+                rfDecayCtx.beginPath();
+                rfDecayCtx.arc(srcX, srcY, 16, 0, Math.PI * 2);
+                rfDecayCtx.fillStyle = 'rgba(20, 184, 166, 0.24)';
+                rfDecayCtx.strokeStyle = '#2dd4bf';
+                rfDecayCtx.lineWidth = 1.8;
+                rfDecayCtx.fill();
+                rfDecayCtx.stroke();
+
+                rfDecayCtx.fillStyle = '#ffffff';
+                rfDecayCtx.font = 'bold 9px "JetBrains Mono", monospace';
+                rfDecayCtx.textAlign = 'center';
+                rfDecayCtx.textBaseline = 'middle';
+                rfDecayCtx.fillText(selectedRfIso, srcX, srcY);
+
+                const rateScale = Math.max(0.14, curFrac);
+                rfChamberParticles.forEach(pt => {
+                    pt.phase = (pt.phase + pt.speed * rateScale * dt) % 1;
+                    const dist = 20 + pt.phase * (graphW - 60);
+                    const ex = srcX + dist * Math.cos(pt.angle);
+                    const ey = srcY + dist * Math.sin(pt.angle) * 0.55;
+
+                    rfDecayCtx.beginPath();
+                    rfDecayCtx.arc(ex, ey, pt.isSfOrEc ? 4.1 : 3.2, 0, Math.PI * 2);
+                    rfDecayCtx.fillStyle = pt.isSfOrEc
+                        ? `rgba(129, 140, 248, ${1 - pt.phase * 0.5})`
+                        : `rgba(34, 211, 238, ${1 - pt.phase * 0.5})`;
+                    rfDecayCtx.fill();
+                });
+
+                rfDecayCtx.fillStyle = '#94a3b8';
+                rfDecayCtx.font = '11px "Inter", sans-serif';
+                rfDecayCtx.textAlign = 'center';
+                rfDecayCtx.fillText('Đồ thị N(t) = N₀·(1/2)^(t/T₁/₂) & buồng bức xạ 2D (α / SF / EC)', width / 2, height - 10);
+            }
+
+            requestAnimationFrame(drawRfDecaySimulation);
+        }
+
+        // --- Chế độ 2: Hóa học Nhóm 4 (Rf4+) & Sắc ký pha khí / lỏng ---
+        const rfChemCanvas = document.getElementById('rfChemCanvas');
+        const rfChemCtx = rfChemCanvas.getContext('2d');
+        const rfChemCanvasBox = document.getElementById('rf-chem-canvas-box');
+
+        const chemScenGasBtn = document.getElementById('chemScenGasBtn');
+        const chemScenIonBtn = document.getElementById('chemScenIonBtn');
+        const chemScenActBtn = document.getElementById('chemScenActBtn');
+
+        const rfChemCanvasTag = document.getElementById('rf-chem-canvas-tag');
+        const rfChemBadge = document.getElementById('rf-chem-badge');
+        const rfChemTitle = document.getElementById('rf-chem-title');
+        const rfChemDesc = document.getElementById('rf-chem-desc');
+        const rfChemDetail = document.getElementById('rf-chem-detail');
+
+        let rfChemScen = 'gas'; // 'gas' | 'ion' | 'act'
+        let lastRfChemTs = 0;
+
+        function setRfChemScenario(scen) {
+            rfChemScen = scen;
+            const activeCls = 'px-3.5 py-2 rounded-xl text-xs font-mono font-bold bg-teal/20 text-teal-bright border border-teal-bright/50 transition-all';
+            const idleCls = 'px-3.5 py-2 rounded-xl text-xs font-mono font-semibold text-slate-400 hover:text-white bg-obsidian/90 border border-slate-800 transition-all';
+
+            chemScenGasBtn.className = scen === 'gas' ? activeCls : idleCls;
+            chemScenIonBtn.className = scen === 'ion' ? activeCls : idleCls;
+            chemScenActBtn.className = scen === 'act' ? activeCls : idleCls;
+
+            if (scen === 'gas') {
+                rfChemCanvasTag.textContent = 'Sắc ký khí RfCl₄';
+                rfChemBadge.textContent = 'HÓA HỌC NGUYÊN TỬ-TỪNG-NGUYÊN-TỬ · Rf⁴⁺ (NHÓM 4)';
+                rfChemTitle.textContent = 'Sắc Ký Khí Nhiệt Độ Cao Của Tetraclorua Dễ Bay Hơi RfCl₄';
+                rfChemDesc.innerHTML = 'Trong pha khí ở nhiệt độ cao với dòng khí mang chứa tác nhân clo hóa, Rutherfordi tạo hợp chất tetraclorua dễ bay hơi <strong class="text-teal-bright font-mono">RfCl₄</strong>, tương tự <strong class="text-emerald-bright font-mono">ZrCl₄</strong> và <strong class="text-indigo font-mono">HfCl₄</strong> của Nhóm 4. Nhiệt độ hấp phụ trên bề mặt thạch anh/dải phát hiện giúp đối chiếu độ bay hơi của <span class="font-mono text-white">RfCl₄</span> so với <span class="font-mono text-emerald-bright">ZrCl₄</span> và <span class="font-mono text-indigo">HfCl₄</span>.';
+                rfChemDetail.innerHTML = '<strong class="text-indigo block mb-1">Phân tích kết quả thí nghiệm:</strong>Sự tạo thành <span class="font-mono text-teal-bright font-bold">RfCl₄</span> xác nhận trực tiếp trạng thái oxi hóa <span class="font-mono text-white">+4</span> và bản chất Nhóm 4 của nguyên tố 104, đồng thời cho thấy vai trò của hiệu ứng tương đối tính lên cực hóa và nhiệt độ bay hơi so với <span class="font-mono text-emerald-bright">ZrCl₄</span> và <span class="font-mono text-indigo">HfCl₄</span>.';
+            } else if (scen === 'ion') {
+                rfChemCanvasTag.textContent = 'Trao đổi ion Rf⁴⁺ / Zr⁴⁺ / Hf⁴⁺';
+                rfChemBadge.textContent = 'PHỨC CHẤT CLORUA / FLORUA · RfCl₆²⁻ / RfF₆²⁻';
+                rfChemTitle.textContent = 'Trao Đổi Ion Của Rf⁴⁺ Cùng Zr⁴⁺ & Hf⁴⁺ Trong Dung Dịch';
+                rfChemDesc.innerHTML = 'Trong dung dịch axit chứa phối tử <span class="font-mono text-cyan">Cl⁻</span> hoặc <span class="font-mono text-emerald-bright">F⁻</span>, ion <strong class="text-teal-bright font-mono">Rf⁴⁺</strong> hình thành phức anion <strong class="text-white font-mono">RfCl₆²⁻ / RfF₆²⁻</strong> đặc trưng cho Nhóm 4, cho phép so sánh sắc ký trao đổi ion/anion trực tiếp với <span class="font-mono text-emerald-bright">Zr⁴⁺</span> và <span class="font-mono text-indigo">Hf⁴⁺</span>.';
+                rfChemDetail.innerHTML = '<strong class="text-indigo block mb-1">Phân tích kết quả thí nghiệm:</strong>Hành vi lưu giữ và rửa giải của <span class="font-mono text-teal-bright font-bold">Rf⁴⁺</span> trên cột trao đổi ion khẳng định tính chất Nhóm 4 của nguyên tố 104, đồng thời phản ánh sự khác biệt nhỏ do hiệu ứng tương đối tính.';
+            } else {
+                rfChemCanvasTag.textContent = 'So sánh actini 3⁺ vs Nhóm 4 4⁺';
+                rfChemBadge.textContent = 'RANH GIỚI ACTINI (3⁺) & NHÓM 4 (4⁺)';
+                rfChemTitle.textContent = 'Phân Biệt Hóa Tính Nhóm 4 (+4) Của Rf Khỏi Họ Actini (+3)';
+                rfChemDesc.innerHTML = 'Khác với các nguyên tố họ actini thường ưu tiên trạng thái <strong class="text-slate-200 font-mono">+3</strong> (như <span class="font-mono text-slate-300">Lr³⁺, Md³⁺, Fm³⁺</span>), <strong class="text-teal-bright font-mono">Rf</strong> ở trạng thái <strong class="text-emerald-bright font-mono">+4</strong> tạo phức mạnh hơn và tách biệt rõ rệt khỏi các actini hóa trị +3 trong chiết dung môi và sắc ký.';
+                rfChemDetail.innerHTML = '<strong class="text-indigo block mb-1">Phân tích kết quả thí nghiệm:</strong>Sự khác biệt giữa trạng thái <span class="font-mono text-teal-bright font-bold">+4</span> của <span class="font-mono text-white">Rf</span> và trạng thái <span class="font-mono text-slate-300">+3</span> của actini là dấu hiệu hóa học thực nghiệm quan trọng xác lập vị trí transactinide Nhóm 4.';
+            }
+        }
+
+        chemScenGasBtn.addEventListener('click', () => setRfChemScenario('gas'));
+        chemScenIonBtn.addEventListener('click', () => setRfChemScenario('ion'));
+        chemScenActBtn.addEventListener('click', () => setRfChemScenario('act'));
+
+        function resizeRfChemCanvas() {
+            const rect = rfChemCanvasBox.getBoundingClientRect();
+            if (rect.width === 0) return;
+            const dpr = window.devicePixelRatio || 1;
+            rfChemCanvas.width = rect.width * dpr;
+            rfChemCanvas.height = rect.height * dpr;
+            rfChemCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function drawRfChemSimulation(timestamp) {
+            if (!lastRfChemTs) lastRfChemTs = timestamp;
+            lastRfChemTs = timestamp;
+
+            if (!rfLabPanelChem.classList.contains('hidden')) {
+                const width = rfChemCanvasBox.clientWidth;
+                const height = rfChemCanvasBox.clientHeight;
+                rfChemCtx.clearRect(0, 0, width, height);
+
+                const padX = 28;
+                const padT = 56;
+                const padB = 34;
+                const w = width - padX * 2;
+                const h = height - padT - padB;
+
+                // Khung trái: Sơ đồ trực quan 2D theo kịch bản
+                const leftX = padX + 12;
+                const leftW = w * 0.45;
+                const topY = padT + 10;
+                const boxH = h - 22;
+
+                rfChemCtx.fillStyle = 'rgba(20, 184, 166, 0.08)';
+                rfChemCtx.strokeStyle = 'rgba(45, 212, 191, 0.45)';
+                rfChemCtx.lineWidth = 1.6;
+                rfChemCtx.beginPath();
+                rfChemCtx.roundRect(leftX, topY, leftW, boxH, 14);
+                rfChemCtx.fill();
+                rfChemCtx.stroke();
+
+                const drift = Math.sin(timestamp * 0.003) * 5;
+                const items = rfChemScen === 'gas'
+                    ? [
+                        { code: 'RfCl₄', desc: 'Bay hơi Nhóm 4', y: topY + boxH * 0.28 + drift, col: '#2dd4bf' },
+                        { code: 'ZrCl₄', desc: 'Đối chứng Nhóm 4', y: topY + boxH * 0.54 - drift * 0.5, col: '#34d399' },
+                        { code: 'HfCl₄', desc: 'Đối chứng Nhóm 4', y: topY + boxH * 0.80 + drift * 0.5, col: '#818cf8' }
+                    ]
+                    : (rfChemScen === 'ion'
+                        ? [
+                            { code: 'RfCl₆²⁻', desc: 'Phức +4 (Rf⁴⁺)', y: topY + boxH * 0.28 + drift, col: '#2dd4bf' },
+                            { code: 'ZrF₆²⁻', desc: 'Phức +4 (Zr⁴⁺)', y: topY + boxH * 0.54 - drift * 0.5, col: '#34d399' },
+                            { code: 'HfF₆²⁻', desc: 'Phức +4 (Hf⁴⁺)', y: topY + boxH * 0.80 + drift * 0.5, col: '#818cf8' }
+                        ]
+                        : [
+                            { code: 'Rf⁴⁺', desc: 'Nhóm 4 (+4)', y: topY + boxH * 0.30 + drift, col: '#2dd4bf' },
+                            { code: 'Zr⁴⁺/Hf⁴⁺', desc: 'Cùng Nhóm 4 (+4)', y: topY + boxH * 0.55 - drift * 0.5, col: '#34d399' },
+                            { code: 'An³⁺', desc: 'Họ actini (+3)', y: topY + boxH * 0.80 + drift * 0.5, col: '#94a3b8' }
+                        ]);
+
+                items.forEach(it => {
+                    rfChemCtx.beginPath();
+                    rfChemCtx.arc(leftX + 34, it.y, 13, 0, Math.PI * 2);
+                    rfChemCtx.fillStyle = it.col;
+                    rfChemCtx.fill();
+
+                    rfChemCtx.fillStyle = '#070b14';
+                    rfChemCtx.font = 'bold 8px "JetBrains Mono", monospace';
+                    rfChemCtx.textAlign = 'center';
+                    rfChemCtx.textBaseline = 'middle';
+                    rfChemCtx.fillText(it.code.slice(0, 4), leftX + 34, it.y);
+
+                    rfChemCtx.fillStyle = '#e2e8f0';
+                    rfChemCtx.font = 'bold 10.5px "JetBrains Mono", monospace';
+                    rfChemCtx.textAlign = 'left';
+                    rfChemCtx.fillText(it.code, leftX + 56, it.y - 5);
+
+                    rfChemCtx.fillStyle = '#94a3b8';
+                    rfChemCtx.font = '9.5px "Inter", sans-serif';
+                    rfChemCtx.fillText(it.desc, leftX + 56, it.y + 8);
+                });
+
+                // Khung phải: Biểu đồ so sánh trực quan
+                const rightX = padX + w * 0.53;
+                const rightW = w * 0.43;
+
+                rfChemCtx.fillStyle = 'rgba(129, 140, 248, 0.08)';
+                rfChemCtx.strokeStyle = 'rgba(148, 163, 184, 0.32)';
+                rfChemCtx.beginPath();
+                rfChemCtx.roundRect(rightX, topY, rightW, boxH, 14);
+                rfChemCtx.fill();
+                rfChemCtx.stroke();
+
+                const bars = rfChemScen === 'gas'
+                    ? [
+                        { label: 'Độ bay hơi RfCl₄', val: 0.84, col: '#2dd4bf' },
+                        { label: 'Độ bay hơi ZrCl₄', val: 0.78, col: '#34d399' },
+                        { label: 'Độ bay hơi HfCl₄', val: 0.72, col: '#818cf8' }
+                    ]
+                    : (rfChemScen === 'ion'
+                        ? [
+                            { label: 'Lưu giữ phức Rf⁴⁺', val: 0.80, col: '#2dd4bf' },
+                            { label: 'Lưu giữ phức Zr⁴⁺', val: 0.75, col: '#34d399' },
+                            { label: 'Lưu giữ phức Hf⁴⁺', val: 0.86, col: '#818cf8' }
+                        ]
+                        : [
+                            { label: 'Ưu thế +4 (Rf⁴⁺)', val: 0.94, col: '#2dd4bf' },
+                            { label: 'Ưu thế +4 (Zr/Hf)', val: 0.96, col: '#34d399' },
+                            { label: 'Xu hướng +3 (An³⁺)', val: 0.32, col: '#94a3b8' }
+                        ]);
+
+                bars.forEach((b, i) => {
+                    const by = topY + 38 + i * (boxH * 0.27);
+                    rfChemCtx.fillStyle = '#cbd5e1';
+                    rfChemCtx.font = '10px "Inter", sans-serif';
+                    rfChemCtx.textAlign = 'left';
+                    rfChemCtx.fillText(b.label, rightX + 14, by - 8);
+
+                    const barMaxW = rightW - 28;
+                    rfChemCtx.fillStyle = 'rgba(30, 41, 59, 0.9)';
+                    rfChemCtx.beginPath();
+                    rfChemCtx.roundRect(rightX + 14, by, barMaxW, 12, 6);
+                    rfChemCtx.fill();
+
+                    rfChemCtx.fillStyle = b.col;
+                    rfChemCtx.beginPath();
+                    rfChemCtx.roundRect(rightX + 14, by, barMaxW * b.val, 12, 6);
+                    rfChemCtx.fill();
+                });
+
+                rfChemCtx.fillStyle = '#94a3b8';
+                rfChemCtx.font = '11px "Inter", sans-serif';
+                rfChemCtx.textAlign = 'center';
+                rfChemCtx.fillText('Sơ đồ 2D hóa học nguyên tử-từng-nguyên-tử của Rutherfordi (Nhóm 4)', width / 2, height - 10);
+            }
+
+            requestAnimationFrame(drawRfChemSimulation);
+        }
+
+        window.addEventListener('resize', () => {
+            resizeRfAtomCanvas();
+            resizeRfDecayCanvas();
+            resizeRfChemCanvas();
+        });
+
+        window.onload = function () {
+            renderRfShellGrid();
+            updateRfShellDetail();
+            setRfSimMode('ground');
+            setRfIso('267Rf');
+            setRfChemScenario('gas');
+
+            resizeRfAtomCanvas();
+            resizeRfDecayCanvas();
+            resizeRfChemCanvas();
+
+            requestAnimationFrame(drawRfAtom);
+            requestAnimationFrame(drawRfDecaySimulation);
+            requestAnimationFrame(drawRfChemSimulation);
+        };
+    </script>
+</body>
+</html>
